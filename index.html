@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jihu Yang</title>
+<meta name="description" content="Jihu Yang — AI engineer at POSCO DX building LLM multi-agent systems. Interests: multi-agent systems, LLM agents, planning and reasoning.">
+<meta name="keywords" content="Jihu Yang, LLM agents, multi-agent systems, planning, reasoning, POSCO DX, Purdue">
+<meta property="og:title" content="Jihu Yang">
+<meta property="og:description" content="AI engineer at POSCO DX building LLM multi-agent systems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zihooy.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231f4e8c%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Georgia,serif%22 font-size=%2228%22 fill=%22white%22 text-anchor=%22middle%22%3EJY%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script>
+  // Apply saved theme before paint (no flash)
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --text: #1b1b1b;
+    --muted: #6a6a6a;
+    --faint: #9a9a9a;
+    --line: #ececec;
+    --accent: #1f4e8c;
+    --tag-bg: #f4f6f9;
+    --bg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --text: #e6e6e6; --muted: #a0a0a0; --faint: #707070; --line: #262626;
+      --accent: #8fb3e8; --tag-bg: #1c1f24; --bg: #111111;
+    }
+  }
+  :root[data-theme="dark"] {
+    --text: #e6e6e6; --muted: #a0a0a0; --faint: #707070; --line: #262626;
+    --accent: #8fb3e8; --tag-bg: #1c1f24; --bg: #111111;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.7;
+    transition: background .2s, color .2s;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- top nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 760px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .nav-name { font-weight: 600; color: var(--text); }
+  .nav-links { display: flex; gap: 20px; font-size: 0.9rem; align-items: center; }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  #theme-toggle {
+    background: none; border: 1px solid var(--line); color: var(--muted);
+    width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; padding: 0;
+  }
+  #theme-toggle:hover { color: var(--text); }
+  #theme-toggle svg { width: 15px; height: 15px; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+
+  /* ---------- header ---------- */
+  .intro { display: flex; gap: 40px; align-items: flex-start; }
+  .intro-text { flex: 1; }
+  h1 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 600; font-size: 2.3rem; letter-spacing: -0.015em;
+    margin: 0; line-height: 1.2;
+  }
+  .kname { color: var(--faint); font-size: 1.05rem; font-weight: 400; margin-left: 6px; }
+  .role { color: var(--muted); margin: 6px 0 18px; }
+  .tagline {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.15rem; margin: 0 0 14px;
+  }
+  .contact { font-size: 0.92rem; margin-top: 16px; }
+  .contact a + a::before { content: "/"; color: var(--faint); margin: 0 10px; }
+
+  .photo {
+    width: 150px; height: 150px; flex-shrink: 0; border-radius: 50%;
+    object-fit: cover; background: var(--tag-bg);
+    border: 1px solid var(--line);
+  }
+  .photo-fallback {
+    width: 150px; height: 150px; flex-shrink: 0; border-radius: 50%;
+    background: var(--tag-bg); border: 1px solid var(--line);
+    display: none; place-items: center;
+    font-family: "Source Serif 4", Georgia, serif; font-size: 2.6rem; color: var(--faint);
+  }
+
+  .question {
+    margin: 22px 0 0; padding: 14px 18px;
+    border-left: 2px solid var(--accent);
+    background: var(--tag-bg); border-radius: 0 6px 6px 0;
+    font-size: 0.95rem;
+  }
+  .question b { display: block; font-size: 0.72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tag {
+    font-size: 0.78rem; padding: 2px 10px; border-radius: 999px;
+    background: var(--tag-bg); color: var(--muted); border: 1px solid var(--line);
+  }
+
+  /* ---------- sections ---------- */
+  section { margin-top: 56px; }
+  h2 {
+    font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 20px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  p { margin: 0 0 12px; }
+
+  /* news */
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 5px 0; }
+  .news .d { color: var(--faint); font-size: 0.88rem; font-variant-numeric: tabular-nums; padding-top: 1px; }
+
+  /* publications */
+  .pub { display: grid; grid-template-columns: 180px 1fr; gap: 22px; align-items: start; }
+  .thumb {
+    width: 180px; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--tag-bg);
+    display: grid; place-items: center; color: var(--faint); font-size: 0.8rem;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pub-title { font-family: "Source Serif 4", Georgia, serif; font-size: 1.08rem; font-weight: 600; line-height: 1.4; }
+  .authors { font-size: 0.93rem; margin-top: 3px; }
+  .me { font-weight: 600; }
+  .venue { font-size: 0.93rem; color: var(--muted); }
+  .venue i { color: var(--text); }
+  .summary { font-size: 0.93rem; margin-top: 8px; }
+  .plinks { font-size: 0.86rem; margin-top: 6px; }
+  .plinks a, .plinks button {
+    font: inherit; color: var(--accent); background: none; border: none; padding: 0; cursor: pointer;
+  }
+  .plinks > * + *::before { content: "/"; color: var(--faint); margin: 0 8px; }
+  .plinks button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  pre.bibtex {
+    display: none; margin: 10px 0 0; padding: 12px 14px; font-size: 0.78rem; line-height: 1.5;
+    background: var(--tag-bg); border: 1px solid var(--line); border-radius: 6px;
+    overflow-x: auto; color: var(--muted);
+  }
+  pre.bibtex.open { display: block; }
+
+  /* experience / projects */
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; margin-bottom: 26px; }
+  .row:last-child { margin-bottom: 0; }
+  .row-title { font-weight: 600; }
+  .row-date { color: var(--faint); font-size: 0.88rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .row-sub { grid-column: 1 / -1; color: var(--muted); font-size: 0.93rem; margin-top: -4px; }
+  .row-body { grid-column: 1 / -1; font-size: 0.95rem; }
+  .row-body ul { margin: 4px 0 0; padding-left: 18px; }
+  .row-body li { margin-bottom: 3px; }
+  .badge {
+    display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: .02em;
+    padding: 1px 8px; border-radius: 4px; margin-left: 6px; vertical-align: 2px;
+    color: #8a5a00; background: #fff4d6;
+  }
+  :root[data-theme="dark"] .badge { color: #f0c36a; background: #2c2412; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge { color: #f0c36a; background: #2c2412; } }
+
+  /* awards */
+  .awards { list-style: none; padding: 0; margin: 0; }
+  .awards li { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 6px 0; font-size: 0.95rem; }
+  .awards .row-date { padding-top: 2px; }
+
+  footer {
+    margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line);
+    color: var(--faint); font-size: 0.82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .nav-links a { display: none; }
+    main { padding-top: 40px; }
+    .intro { flex-direction: column-reverse; gap: 20px; }
+    .photo, .photo-fallback { width: 110px; height: 110px; }
+    h1 { font-size: 1.9rem; }
+    .pub { grid-template-columns: 1fr; gap: 12px; }
+    .thumb { width: 100%; max-width: 320px; }
+    .news li { grid-template-columns: 70px 1fr; }
+    .row { grid-template-columns: 1fr; }
+    .row-date { order: -1; font-size: 0.8rem; }
+    .awards li { grid-template-columns: 1fr; gap: 0; }
+    .awards .row-date { order: -1; }
+  }
+  @media print {
+    nav, #theme-toggle { display: none; }
+    main { padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-name">Jihu Yang</a>
+    <div class="nav-links">
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ================= INTRO ================= -->
+  <div class="intro">
+    <div class="intro-text">
+      <h1>Jihu Yang<span class="kname">양지후</span></h1>
+      <div class="role">Software Engineer · POSCO DX · South Korea</div>
+
+      <p class="tagline">I design LLM agent systems that work inside real enterprise infrastructure.</p>
+
+      <p>
+        At <a href="https://www.poscodx.com">POSCO DX</a>, I planned and designed an enterprise AI portal for about
+        2,000 employees at POSCO International, including the orchestration agent that coordinates its
+        natural-language query agents. My focus is making LLM agents dependable in practice: routing each query to
+        the right agent, keeping internal and external retrieval separate, and standardizing outputs so every answer
+        can be traced to its sources.
+      </p>
+      <p>
+        Before that, I spent nearly two years on enterprise integration across SAP and Salesforce. I hold a B.S. in
+        AI and Computer Science and Engineering from Handong Global University, and co-authored a paper at
+        IEEE BigDataService 2023 from research at Purdue University with Prof. Eric T. Matson.
+      </p>
+
+      <div class="question">
+        <b>Question I'm working on</b>
+        When one agent in a fixed plan fails or times out, how should an orchestrator revise the plan,
+        and how can it tell the user how far to trust the answer it returns?
+      </div>
+
+      <div class="tags">
+        <span class="tag">Multi-Agent Systems</span>
+        <span class="tag">LLM Agents</span>
+        <span class="tag">Planning and Reasoning</span>
+        <span class="tag">Agent Orchestration and Routing</span>
+      </div>
+
+      <div class="contact">
+        <a href="#" id="email-link">Email</a>
+        <a href="https://github.com/zihooy">GitHub</a>
+        <a href="https://www.linkedin.com/in/jihuyang/">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Put your photo at images/profile.jpg (square works best). Initials show until then. -->
+    <img class="photo" src="images/profile.jpg" alt="Jihu Yang"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+    <div class="photo-fallback" aria-hidden="true">JY</div>
+  </div>
+
+  <!-- ================= NEWS ================= -->
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="d">Dec 2025</span><span>Started building POSCO DX's enterprise AI portal on a LangGraph multi-agent architecture.</span></li>
+      <li><span class="d">2025</span><span>Won <b>1st place</b> at the POSCO DX AWS Hackathon.</span></li>
+      <li><span class="d">Dec 2024</span><span>Won <b>1st place</b> at the POSCO DX Generative AI Hackathon.</span></li>
+      <li><span class="d">Feb 2024</span><span>Received the POSCO Group Chairman's Award in new-hire training, 1 of 130.</span></li>
+      <li><span class="d">Nov 2023</span><span>Joined POSCO DX as a Software Engineer.</span></li>
+      <li><span class="d">Jul 2023</span><span>Our paper appeared at <i>IEEE BigDataService 2023</i> in Greece. I led the Q&amp;A.</span></li>
+      <li><span class="d">Sep 2022</span><span>Joined Purdue University for the IITP K-SW Fall Program.</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= PUBLICATIONS ================= -->
+  <section id="publications">
+    <h2>Publications</h2>
+
+    <div class="pub">
+      <!-- Save Fig. 4 of the paper (the risk map you made) as images/fig4.png -->
+      <div class="thumb">
+        <img src="images/fig4.png" alt="Risk zones and risky route segments on a map"
+             onerror="var t=this.closest('.thumb'), pub=t.parentElement; t.remove(); pub.style.gridTemplateColumns='1fr';">
+      </div>
+      <div>
+        <div class="pub-title"><a href="https://ieeexplore.ieee.org/document/10233968">Safe Route Recommendation based on Crime Risk Prediction with Urban and Crime Data</a></div>
+        <div class="authors">Daye Kim, Juwon Baek, <span class="me">Jihu Yang</span>, Hyun Roh, Heewon Jeong, Bryanna Ruiz, Minji Lee, Eric T. Matson</div>
+        <div class="venue"><i>IEEE International Conference on Big Data Computing Service and Applications (BigDataService)</i>, 2023</div>
+        <div class="summary">
+          Predicts crime risk from urban and crime data and routes around it. I built the risk-weighted Dijkstra
+          routing and recommendation API, which cut predicted route risk by about 50% with routes only about 5% longer,
+          and made the risk map in Fig. 4.
+        </div>
+        <div class="plinks">
+          <a href="https://ieeexplore.ieee.org/document/10233968">paper</a>
+          <button type="button" onclick="this.closest('.pub').querySelector('pre.bibtex').classList.toggle('open')">bibtex</button>
+        </div>
+        <pre class="bibtex">@inproceedings{kim2023safe,
+  title     = {Safe Route Recommendation based on Crime Risk Prediction with Urban and Crime Data},
+  author    = {Kim, Daye and Baek, Juwon and Yang, Jihu and Roh, Hyun and Jeong, Heewon and
+               Ruiz, Bryanna and Lee, Minji and Matson, Eric T.},
+  booktitle = {2023 IEEE Ninth International Conference on Big Data Computing Service and Applications (BigDataService)},
+  year      = {2023},
+  publisher = {IEEE}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="row">
+      <span class="row-title">POSCO DX</span>
+      <span class="row-date">Nov 2023 – Present</span>
+      <span class="row-sub">Software Engineer</span>
+      <div class="row-body">
+        <ul>
+          <li>Planned and designed an enterprise AI portal for about 2,000 employees at POSCO International, built on a LangGraph multi-agent architecture, including the orchestration agent that coordinates its natural-language query agents.</li>
+          <li>Profiled agent latency and recommended a dedicated intent-classification API for query routing, which the team adopted.</li>
+          <li>Added plan validation that checks whether each agent is valid and executable before a plan runs, and built an evaluation set of 100 real user questions.</li>
+          <li>Before the AI portal: built SAP RFC interfaces with 12 logistics providers, and owned the technical design of the order and fulfillment workstream in an enterprise CRM program, including its Salesforce–MyPosco–SAP integration architecture.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="row-title">POSCO DX Youth IT Expert Academy (5th cohort) <span class="badge">Excellence Award</span></span>
+      <span class="row-date">May – Nov 2023</span>
+      <span class="row-sub">Intern</span>
+      <div class="row-body">Built an MSA-based driving information system with React, Spring, JPA, and Kafka on a team of four.</div>
+    </div>
+
+    <div class="row">
+      <span class="row-title">Purdue University · IITP K-SW Fall Program</span>
+      <span class="row-date">Sep – Dec 2022</span>
+      <span class="row-sub">Visiting Research Student · Advisor: Prof. Eric T. Matson</span>
+      <div class="row-body">
+        <ul>
+          <li>Built the routing algorithm and back end for Rabbit, a mobile app for safe route search based on ML crime-risk prediction.</li>
+          <li>Co-developed the research idea and paper with Purdue students; published at IEEE BigDataService 2023.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="row-title">Common Computer</span>
+      <span class="row-date">Jun – Aug 2022</span>
+      <span class="row-sub">Intern · Docker, Node.js</span>
+    </div>
+
+    <div class="row">
+      <span class="row-title">BizFlow</span>
+      <span class="row-date">Dec 2021 – Feb 2022</span>
+      <span class="row-sub">Project Intern · Built websites on the company's in-house platform</span>
+    </div>
+
+    <div class="row">
+      <span class="row-title">WALab, Handong Global University</span>
+      <span class="row-date">Jun 2021 – Feb 2023</span>
+      <span class="row-sub">Undergraduate Member · Prof. Kwang Kim</span>
+      <div class="row-body">Planned and built web and app services, entering a campus camp, hackathon, or contest nearly every break.</div>
+    </div>
+
+    <div class="row">
+      <span class="row-title">Handong Global University</span>
+      <span class="row-date">Undergraduate</span>
+      <span class="row-sub">Teaching Assistant, 6 terms in total, including Open Source Software Lab, C Programming Lab, Java, and Web Camp</span>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <h2>Selected Projects</h2>
+
+    <div class="row">
+      <span class="row-title">Rabbit · Safe Route Recommendation</span>
+      <span class="row-date">Fall 2022</span>
+      <span class="row-sub">React Native · Spring · JPA · Flask · ML · Purdue K-SW</span>
+      <div class="row-body">A navigation app that finds safe paths using ML crime-risk prediction from urban and crime data. Basis of our IEEE BigDataService 2023 paper. I built the algorithm and the back end.</div>
+    </div>
+
+    <div class="row">
+      <span class="row-title">MSA-based Driving Information System <span class="badge">Excellence Award</span></span>
+      <span class="row-date">Aug – Oct 2023</span>
+      <span class="row-sub">React · Spring · JPA · Kafka · POSCO DX Youth IT Expert Academy</span>
+    </div>
+
+    <div class="row">
+      <span class="row-title"><a href="https://github.com/gomster96/LearnTube">LearnTube</a> <span class="badge">Grand Prize</span></span>
+      <span class="row-date">Feb – Jun 2022</span>
+      <span class="row-sub">Spring · JPA · React · MySQL · YouTube Data API · WALab · Team of 5</span>
+      <div class="row-body">
+        Lets anyone build a classroom from YouTube videos, take lectures, and track progress. Grand Prize at the
+        31st Handong Capstone Festival, plus awards at the SW Festival and SW Talent Festival. I led planning and development.
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="row-title"><a href="https://github.com/seungjoonH/sthep">StheP</a> <span class="badge">Top Prize</span></span>
+      <span class="row-date">Feb – Jun 2022</span>
+      <span class="row-sub">Flutter · Dart · 2022 SW Festival Smart Application Contest</span>
+    </div>
+
+    <div class="row">
+      <span class="row-title">Medicine Map (약도) <span class="badge">Kakao Sponsor Award</span></span>
+      <span class="row-date">Jun 2022</span>
+      <span class="row-sub">Spring · JPA · React · SW-Centered University Joint Hackathon</span>
+      <div class="row-body">A location-based web service for checking medicine inventory, with a medication guide.</div>
+    </div>
+
+    <div class="row">
+      <span class="row-title">More</span>
+      <span class="row-date"></span>
+      <div class="row-body">
+        Socratest (Excellence Award, 2022) ·
+        <a href="https://github.com/JihuYang/HGU_CU">HGU Club Union Website</a> ·
+        <a href="https://github.com/JihuYang/MBTI-Project">MBTI Test Website</a> ·
+        Automatic Layout Recommendation ·
+        <a href="https://github.com/YeeunJ/COTO">COTO</a> ·
+        <a href="https://github.com/Yedindin/ElectricCar">EV Search</a> ·
+        <a href="https://github.com/zihooy">all code on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HONORS ================= -->
+  <section id="honors">
+    <h2>Honors &amp; Awards</h2>
+    <ul class="awards">
+      <li><span><b>1st Place</b>, POSCO DX AWS Hackathon</span><span class="row-date">2025</span></li>
+      <li><span><b>1st Place</b>, POSCO DX Generative AI Hackathon</span><span class="row-date">Dec 2024</span></li>
+      <li><span>Executive Commendation, POSCO DX</span><span class="row-date">Sep 2024</span></li>
+      <li><span><b>POSCO Group Chairman's Award</b>, new-hire training (1 of 130)</span><span class="row-date">Feb 2024</span></li>
+      <li><span>Excellence Award, POSCO DX Youth IT Expert Academy</span><span class="row-date">Nov 2023</span></li>
+      <li><span>Award, SW Talent Festival (LearnTube)</span><span class="row-date">Dec 2022</span></li>
+      <li><span>Top Prize, SW Festival Smart Application Contest (StheP)</span><span class="row-date">Nov 2022</span></li>
+      <li><span>Excellence Awards, SW Festival Smart Application Contest (LearnTube, Socratest)</span><span class="row-date">Nov 2022</span></li>
+      <li><span>Sponsor Award (Kakao), SW-Centered University Joint Hackathon</span><span class="row-date">Jun 2022</span></li>
+      <li><span><b>Grand Prize</b>, 31st Handong Capstone Festival (LearnTube)</span><span class="row-date">Jun 2022</span></li>
+      <li><span>Award, BizFlow AppDev Contest (SelDia)</span><span class="row-date">Jan 2022</span></li>
+      <li><span>Awards, SW Festival Smart Application Contest (COTO, EV Search)</span><span class="row-date">2021</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="row">
+      <span class="row-title">Handong Global University</span>
+      <span class="row-date">Mar 2019 – Aug 2023</span>
+      <span class="row-sub">B.S. in AI and Computer Science and Engineering</span>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="row" style="margin-bottom:10px;"><span class="row-title" style="font-weight:500;">AI &amp; Agents</span><span></span>
+      <div class="row-body" style="color:var(--muted);">LangGraph, multi-agent orchestration, query routing, retrieval, agent evaluation</div></div>
+    <div class="row" style="margin-bottom:10px;"><span class="row-title" style="font-weight:500;">Back End</span><span></span>
+      <div class="row-body" style="color:var(--muted);">Java, Spring Boot, Spring MVC, DDD, JPA, MSA, Kafka, MySQL, SAP RFC, Salesforce integration</div></div>
+    <div class="row"><span class="row-title" style="font-weight:500;">Front End &amp; Infra</span><span></span>
+      <div class="row-body" style="color:var(--muted);">React, React Native, Flutter, Docker, Kubernetes, Nginx</div></div>
+  </section>
+
+  <footer>
+    <span>© 2026 Jihu Yang</span>
+    <span>Last updated: Nov 2026</span>
+  </footer>
+
+</main>
+
+
+<script>
+  // Obfuscated email: bots can't scrape it from the HTML.
+  (function () {
+    var user = "zihooy139", domain = "gmail.com";
+    var a = document.getElementById("email-link");
+    a.href = "mailto:" + user + "@" + domain;
+  })();
+
+  // Dark mode toggle (remembers choice, falls back to system setting)
+  (function () {
+    var btn = document.getElementById("theme-toggle");
+    btn.addEventListener("click", function () {
+      var root = document.documentElement;
+      var current = root.getAttribute("data-theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      var next = current === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>
