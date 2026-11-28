@@ -173,6 +173,9 @@
   .card ul.desc li { margin-bottom: 4px; }
   .card ul.desc li::marker { color: var(--faint); }
 
+  .org { display: flex; align-items: flex-start; gap: 14px; }
+  .org-logo { width: 36px; height: 36px; flex-shrink: 0; border-radius: 8px; object-fit: contain; background: #fff; border: 1px solid var(--line); padding: 4px; margin-top: 1px; }
+  .org > div { flex: 1; min-width: 0; }
   .more { display: inline-flex; align-items: center; gap: 6px; margin: 20px 0 0 24px; color: var(--text); font-weight: 600; font-size: 0.92rem; }
   .more .arr { transition: transform .2s; }
   .more:hover { color: var(--accent); }
@@ -331,7 +334,9 @@
       <ol class="cards">
         <li class="card">
           <span class="when">2023 — Now</span>
-          <div>
+          <div class="org">
+            <img class="org-logo" src="images/logos/poscodx.png" alt="POSCO DX" onerror="this.remove()">
+            <div>
             <h3>Software Engineer · POSCO DX</h3>
             <ul class="desc">
               <li>Designed a <b>LangGraph multi-agent AI portal</b> for about 2,000 employees, including the orchestration agent over its natural-language query agents.</li>
@@ -340,22 +345,29 @@
               <li>Earlier, built SAP RFC interfaces with <b>12 logistics providers</b> and owned the technical design of a Salesforce–SAP CRM workstream.</li>
             </ul>
             <ul class="pills"><li class="pill">LangGraph</li><li class="pill">Multi-Agent</li><li class="pill">Query Routing</li><li class="pill">SAP</li><li class="pill">Salesforce</li></ul>
+            </div>
           </div>
         </li>
         <li class="card">
           <span class="when">Fall 2022</span>
-          <div>
+          <div class="org">
+            <img class="org-logo" src="images/logos/purdue.png" alt="Purdue University" onerror="this.remove()">
+            <div>
             <h3>Visiting Research Student · Purdue University</h3>
             <div class="sub">IITP K-SW Program · Advisor: Prof. Eric T. Matson</div>
             <p class="desc">Built the routing algorithm and back end for a safe-route app based on ML crime-risk prediction, which led to our <b>IEEE BigDataService 2023</b> paper.</p>
+            </div>
           </div>
         </li>
         <li class="card">
           <span class="when">2021 — 2023</span>
-          <div>
+          <div class="org">
+            <img class="org-logo" src="images/logos/handong.png" alt="Handong Global University" onerror="this.remove()">
+            <div>
             <h3>Undergraduate Member · WALab, Handong</h3>
             <div class="sub">Prof. Kwang Kim</div>
             <p class="desc">Built web and app services and entered a hackathon or contest nearly every break. Teaching assistant for six terms.</p>
+            </div>
           </div>
         </li>
         <li class="card">
@@ -420,9 +432,12 @@
       <ol class="cards">
         <li class="card">
           <span class="when">2019 — 2023</span>
-          <div>
+          <div class="org">
+            <img class="org-logo" src="images/logos/handong.png" alt="Handong Global University" onerror="this.remove()">
+            <div>
             <h3>B.S. in AI and Computer Science and Engineering</h3>
             <div class="sub">Handong Global University · Pohang, Korea</div>
+            </div>
           </div>
         </li>
       </ol>
