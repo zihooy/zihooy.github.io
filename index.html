@@ -196,6 +196,8 @@
   .pub .thumb { width: 100%; aspect-ratio: 16/9; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); background: var(--hover); }
   .venue-logo { display: block; height: 22px; width: auto; margin-bottom: 10px; }
   :root[data-theme="dark"] .venue-logo { background: #fff; padding: 4px 6px; border-radius: 6px; }
+  .venue-tile { display: grid; place-items: center; background: #fff !important; }
+  .venue-tile img { width: 72%; height: auto; }
   .authors { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
   .authors .me { color: var(--text); font-weight: 600; }
   .venue { font-size: 0.88rem; margin-top: 2px; color: var(--muted); }
@@ -252,9 +254,9 @@
       <nav class="toc" aria-label="Sections">
         <ol>
           <li><a href="#about">About</a></li>
+          <li><a href="#publications">Publications</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#publications">Publications</a></li>
           <li><a href="#honors">Honors</a></li>
         </ol>
       </nav>
@@ -288,6 +290,36 @@
 
 
 
+    <section id="publications" aria-label="Publications">
+      <h2 class="sec-title">Publications</h2>
+      <h2 class="sec-label">Publications</h2>
+      <ol class="cards">
+        <li class="card pub has-thumb">
+          <div class="thumb venue-tile"><img src="images/logos/ieee.png" alt="IEEE"></div>
+          <div>
+            <h3><a href="https://ieeexplore.ieee.org/document/10233968" target="_blank" rel="noopener">Safe Route Recommendation based on Crime Risk Prediction with Urban and Crime Data <span class="arr">↗</span></a></h3>
+            <div class="authors">Daye Kim, Juwon Baek, <span class="me">Jihu Yang</span>, Hyun Roh, Heewon Jeong, Bryanna Ruiz, Minji Lee, Eric T. Matson</div>
+            <div class="venue"><b>IEEE BigDataService</b> 2023 · Greece</div>
+            <p class="desc">Routes around predicted crime risk. My routing cut route risk by about 50% for about 5% longer trips.</p>
+            <div class="pub-actions">
+              <a class="btn" href="https://ieeexplore.ieee.org/document/10233968" target="_blank" rel="noopener">Paper</a>
+              <button class="btn" type="button" aria-expanded="false" data-bib>BibTeX</button>
+            </div>
+            <pre class="bibtex">@inproceedings{kim2023safe,
+  title     = {Safe Route Recommendation based on Crime Risk
+               Prediction with Urban and Crime Data},
+  author    = {Kim, Daye and Baek, Juwon and Yang, Jihu and
+               Roh, Hyun and Jeong, Heewon and Ruiz, Bryanna and
+               Lee, Minji and Matson, Eric T.},
+  booktitle = {2023 IEEE Ninth International Conference on Big Data
+               Computing Service and Applications (BigDataService)},
+  year      = {2023},
+  publisher = {IEEE}
+}</pre>
+          </div>
+        </li>
+      </ol>
+    </section>
     <section id="experience" aria-label="Experience">
       <h2 class="sec-title">Experience</h2>
       <h2 class="sec-label">Experience</h2>
@@ -360,39 +392,6 @@
         </li>
       </ol>
       <a class="more" href="https://github.com/zihooy" target="_blank" rel="noopener">More on GitHub <span class="arr">→</span></a>
-    </section>
-    <section id="publications" aria-label="Publications">
-      <h2 class="sec-title">Publications</h2>
-      <h2 class="sec-label">Publications</h2>
-      <ol class="cards">
-        <li class="card pub">
-          <img class="thumb" src="images/projects/rabbit.jpg" alt="Screens of the Rabbit safe-route app showing four candidate routes over a Chicago crime-risk map"
-               onerror="var c=this.closest('.pub'); this.remove(); c.classList.remove('has-thumb');"
-               onload="this.closest('.pub').classList.add('has-thumb');">
-          <div>
-            <img class="venue-logo" src="images/logos/ieee.png" alt="IEEE" onerror="this.remove()">
-            <h3><a href="https://ieeexplore.ieee.org/document/10233968" target="_blank" rel="noopener">Safe Route Recommendation based on Crime Risk Prediction with Urban and Crime Data <span class="arr">↗</span></a></h3>
-            <div class="authors">Daye Kim, Juwon Baek, <span class="me">Jihu Yang</span>, Hyun Roh, Heewon Jeong, Bryanna Ruiz, Minji Lee, Eric T. Matson</div>
-            <div class="venue"><b>IEEE BigDataService</b> 2023 · Greece</div>
-            <p class="desc">Routes around predicted crime risk. My routing cut route risk by about 50% for about 5% longer trips.</p>
-            <div class="pub-actions">
-              <a class="btn" href="https://ieeexplore.ieee.org/document/10233968" target="_blank" rel="noopener">Paper</a>
-              <button class="btn" type="button" aria-expanded="false" data-bib>BibTeX</button>
-            </div>
-            <pre class="bibtex">@inproceedings{kim2023safe,
-  title     = {Safe Route Recommendation based on Crime Risk
-               Prediction with Urban and Crime Data},
-  author    = {Kim, Daye and Baek, Juwon and Yang, Jihu and
-               Roh, Hyun and Jeong, Heewon and Ruiz, Bryanna and
-               Lee, Minji and Matson, Eric T.},
-  booktitle = {2023 IEEE Ninth International Conference on Big Data
-               Computing Service and Applications (BigDataService)},
-  year      = {2023},
-  publisher = {IEEE}
-}</pre>
-          </div>
-        </li>
-      </ol>
     </section>
 
     <section id="honors" aria-label="Honors">
