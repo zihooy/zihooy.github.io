@@ -204,10 +204,9 @@
   @media print { body { background: #fff; } #theme-toggle, .toc { display: none !important; } .side { position: static; height: auto; } .grid { display: block; } }
 
   /* logo tiles beside titles */
-  .org-row { display: flex; align-items: center; gap: 14px; }
-  .logo-tile { flex: 0 0 auto; width: 84px; height: 38px; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px; }
+  .when .logo-tile { display: grid; margin-top: 12px; width: 96px; height: 42px; place-items: center; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px; box-sizing: border-box; }
   .logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; }
-  @media (max-width: 480px) { .logo-tile { width: 64px; height: 30px; } }
+  @media (max-width: 639px) { .when .logo-tile { display: inline-grid; vertical-align: middle; margin: 0 0 0 10px; width: 64px; height: 28px; padding: 3px 6px; } }
   /* paper meta line */
   .pub-actions { align-items: center; gap: 4px; flex-wrap: wrap; }
   .chip { font-family: "IBM Plex Mono", monospace; font-size: .72rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 1px 8px; margin-right: 6px; }
@@ -285,40 +284,32 @@
       <h2 class="sec-label">Experience</h2>
       <ol class="cards">
         <li class="card">
-          <span class="when">2023 — Now</span>
+          <span class="when">2023 — Now<span class="logo-tile"><img src="images/logos/poscodx.png" alt="POSCO DX"></span></span>
           <div>
-            <div class="org-row"><span class="logo-tile"><img src="images/logos/poscodx.png" alt="POSCO DX"></span><div>
             <h3>Software Engineer · POSCO DX</h3>
-            </div></div>
             <p class="desc">Build LLM agent systems and the enterprise integrations behind steel sales and logistics.</p>
             <ul class="pills"><li class="pill">LangGraph</li><li class="pill">Python</li><li class="pill">SAP</li><li class="pill">Salesforce</li></ul>
           </div>
         </li>
         <li class="card">
-          <span class="when">Fall 2022</span>
+          <span class="when">Fall 2022<span class="logo-tile"><img src="images/logos/purdue.png" alt="Purdue University"></span></span>
           <div>
-            <div class="org-row"><span class="logo-tile"><img src="images/logos/purdue.png" alt="Purdue University"></span><div>
             <h3>Visiting Research Student · Purdue University</h3>
-            </div></div>
             <p class="desc">Pedestrian routing with crime-risk prediction, advised by Prof. Eric T. Matson. Published at IEEE BigDataService 2023.</p>
           </div>
         </li>
         <li class="card">
-          <span class="when">Summer 2022</span>
+          <span class="when">Summer 2022<span class="logo-tile"><img src="images/logos/commoncomputer.png" alt="Common Computer"></span></span>
           <div>
-            <div class="org-row"><span class="logo-tile"><img src="images/logos/commoncomputer.png" alt="Common Computer"></span><div>
             <h3>Software Development Intern · Common Computer</h3>
-            </div></div>
             <p class="desc">Built a GPU monitor that detects crypto mining.</p>
             <ul class="pills"><li class="pill">JavaScript</li><li class="pill">Docker</li><li class="pill">Kubernetes</li></ul>
           </div>
         </li>
         <li class="card">
-          <span class="when">Winter 2021</span>
+          <span class="when">Winter 2021<span class="logo-tile"><img src="images/logos/bizflow.png" alt="BizFlow"></span></span>
           <div>
-            <div class="org-row"><span class="logo-tile"><img src="images/logos/bizflow.png" alt="BizFlow"></span><div>
             <h3>Software Development Intern · BizFlow</h3>
-            </div></div>
             <p class="desc">Built a website on the company's in-house platform, remotely for a U.S.-based team.</p>
           </div>
         </li>
@@ -420,12 +411,10 @@
       <h2 class="sec-label">Education</h2>
       <ol class="cards">
         <li class="card">
-          <span class="when">2019 — 2023</span>
+          <span class="when">2019 — 2023<span class="logo-tile"><img src="images/logos/handong-en.png" alt="Handong Global University"></span></span>
           <div>
-            <div class="org-row"><span class="logo-tile"><img src="images/logos/handong-en.png" alt="Handong Global University"></span><div>
             <h3>B.S. in AI and Computer Science and Engineering</h3>
             <div class="sub">Handong Global University</div>
-            </div></div>
           </div>
         </li>
       </ol>
