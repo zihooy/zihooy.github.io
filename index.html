@@ -192,6 +192,8 @@
   .pub { grid-template-columns: 1fr; }
   @media (min-width: 640px) { .pub.has-thumb { grid-template-columns: 168px 1fr; } }
   .pub .thumb { width: 100%; aspect-ratio: 16/9; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); background: var(--hover); }
+  .venue-logo { display: block; height: 22px; width: auto; margin-bottom: 10px; }
+  :root[data-theme="dark"] .venue-logo { background: #fff; padding: 4px 6px; border-radius: 6px; }
   .authors { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
   .authors .me { color: var(--text); font-weight: 600; }
   .venue { font-size: 0.88rem; margin-top: 2px; color: var(--muted); }
@@ -309,6 +311,7 @@
                onerror="var c=this.closest('.pub'); this.remove(); c.classList.remove('has-thumb');"
                onload="this.closest('.pub').classList.add('has-thumb');">
           <div>
+            <img class="venue-logo" src="images/logos/ieee.png" alt="IEEE" onerror="this.remove()">
             <h3><a href="https://ieeexplore.ieee.org/document/10233968" target="_blank" rel="noopener">Safe Route Recommendation based on Crime Risk Prediction with Urban and Crime Data <span class="arr">↗</span></a></h3>
             <div class="authors">Daye Kim, Juwon Baek, <span class="me">Jihu Yang</span>, Hyun Roh, Heewon Jeong, Bryanna Ruiz, Minji Lee, Eric T. Matson</div>
             <div class="venue"><b>IEEE BigDataService</b> 2023 · Greece</div>
