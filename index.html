@@ -176,6 +176,12 @@
   .when-logo { display: block; margin-top: 14px; max-width: 92px; max-height: 30px; width: auto; height: auto; object-fit: contain; }
   :root[data-theme="dark"] .when-logo { background: #fff; padding: 4px 6px; border-radius: 6px; box-sizing: content-box; }
   @media (max-width: 639px) { .when-logo { display: inline-block; vertical-align: middle; margin: 0 0 0 10px; max-height: 18px; max-width: 70px; } }
+  .proj { grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .proj { grid-template-columns: 168px 1fr; gap: 24px; } }
+  .proj-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--hover); transition: transform .3s, box-shadow .3s; }
+  @media (max-width: 639px) { .proj-thumb { max-width: 420px; margin-bottom: 6px; } }
+  @media (min-width: 1024px) { .card:hover .proj-thumb { box-shadow: 0 6px 18px rgba(0,0,0,.08); transform: translateY(-1px); } }
+  .meta { color: var(--faint); font-size: 0.74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
   .more { display: inline-flex; align-items: center; gap: 6px; margin: 20px 0 0 24px; color: var(--text); font-weight: 600; font-size: 0.92rem; }
   .more .arr { transition: transform .2s; }
   .more:hover { color: var(--accent); }
@@ -184,8 +190,8 @@
 
   /* publication */
   .pub { grid-template-columns: 1fr; }
-  @media (min-width: 640px) { .pub.has-thumb { grid-template-columns: 128px 1fr; } }
-  .pub .thumb { width: 100%; aspect-ratio: 4/3; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); background: var(--hover); }
+  @media (min-width: 640px) { .pub.has-thumb { grid-template-columns: 168px 1fr; } }
+  .pub .thumb { width: 100%; aspect-ratio: 16/9; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); background: var(--hover); }
   .authors { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
   .authors .me { color: var(--text); font-weight: 600; }
   .venue { font-size: 0.88rem; margin-top: 2px; color: var(--muted); }
@@ -299,8 +305,7 @@
       <h2 class="sec-label">Publications</h2>
       <ol class="cards">
         <li class="card pub">
-          <!-- Add images/fig4.png (your Fig. 4 risk map) to show a thumbnail -->
-          <img class="thumb" src="images/fig4.png" alt="Map of risk zones and risky route segments"
+          <img class="thumb" src="images/projects/rabbit.jpg" alt="Screens of the Rabbit safe-route app showing four candidate routes over a Chicago crime-risk map"
                onerror="var c=this.closest('.pub'); this.remove(); c.classList.remove('has-thumb');"
                onload="this.closest('.pub').classList.add('has-thumb');">
           <div>
@@ -375,28 +380,40 @@
       <h2 class="sec-title">Projects</h2>
       <h2 class="sec-label">Selected Projects</h2>
       <ol class="cards">
-        <li class="card">
-          <span class="when">2022</span>
+        <li class="card proj">
+          <img class="proj-thumb" src="images/projects/learntube.jpg" alt="LearnTube landing page" loading="lazy">
           <div>
+            <div class="meta">2022 · WALab</div>
             <h3><a href="https://github.com/gomster96/LearnTube" target="_blank" rel="noopener">LearnTube <span class="arr">↗</span></a><span class="award">Grand Prize</span></h3>
             <p class="desc">Build a classroom from YouTube videos and track learning progress. Led planning and development on a team of five; <b>Grand Prize</b> at the Handong Capstone Festival.</p>
             <ul class="pills"><li class="pill">Spring</li><li class="pill">JPA</li><li class="pill">React</li><li class="pill">MySQL</li></ul>
           </div>
         </li>
-        <li class="card">
-          <span class="when">2023</span>
+        <li class="card proj">
+          <img class="proj-thumb" src="images/projects/msa.jpg" alt="Dashboard of the MSA-based driving information system on laptop and phone" loading="lazy">
           <div>
+            <div class="meta">2023 · POSCO DX Academy</div>
             <h3>MSA-based Driving Information System<span class="award">Excellence Award</span></h3>
-            <p class="desc">Microservice system built at the POSCO DX Youth IT Expert Academy on a team of four.</p>
+            <p class="desc">Microservice system with web and mobile dashboards, built on a team of four.</p>
             <ul class="pills"><li class="pill">MSA</li><li class="pill">Kafka</li><li class="pill">Spring</li><li class="pill">React</li></ul>
           </div>
         </li>
-        <li class="card">
-          <span class="when">2022</span>
+        <li class="card proj">
+          <img class="proj-thumb" src="images/projects/sthep.jpg" alt="StheP app screens" loading="lazy">
           <div>
+            <div class="meta">2022</div>
             <h3><a href="https://github.com/seungjoonH/sthep" target="_blank" rel="noopener">StheP <span class="arr">↗</span></a><span class="award">Top Prize</span></h3>
-            <p class="desc">Flutter app; <b>Top Prize</b> at the 2022 SW Festival Smart Application Contest.</p>
+            <p class="desc">A Q&amp;A app where anyone can ask and answer questions freely. <b>Top Prize</b> at the 2022 SW Festival Smart Application Contest.</p>
             <ul class="pills"><li class="pill">Flutter</li><li class="pill">Dart</li></ul>
+          </div>
+        </li>
+        <li class="card proj">
+          <img class="proj-thumb" src="images/projects/medicine-map.jpg" alt="Medicine Map service illustration" loading="lazy">
+          <div>
+            <div class="meta">2022 · 3-day hackathon</div>
+            <h3>Medicine Map (약도)<span class="award">Kakao Sponsor Award</span></h3>
+            <p class="desc">Location-based search for medicine stock at nearby pharmacies and convenience stores, with usage guides.</p>
+            <ul class="pills"><li class="pill">Spring</li><li class="pill">JPA</li><li class="pill">React</li></ul>
           </div>
         </li>
       </ol>
