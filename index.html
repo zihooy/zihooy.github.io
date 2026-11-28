@@ -88,10 +88,10 @@
   .spotlight { pointer-events: none; position: fixed; inset: 0; z-index: 0; transition: background .2s; }
 
   /* ============ layout ============ */
-  .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 48px; }
+  .wrap { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 0 48px; }
   .grid { display: grid; grid-template-columns: 1fr; }
   @media (min-width: 1024px) {
-    .grid { grid-template-columns: 0.9fr 1.1fr; gap: 64px; }
+    .grid { grid-template-columns: 290px 1fr; gap: 72px; }
     .side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 88px 0 56px; }
     .content { padding: 88px 0 96px; }
   }
@@ -101,7 +101,7 @@
   h1 { margin: 0; color: var(--text); font-size: clamp(2.3rem, 4.2vw, 3rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
   .kname { display: block; margin-top: 10px; font-size: 0.95rem; color: var(--faint); font-weight: 500; letter-spacing: 0.02em; }
   .role { margin: 14px 0 0; color: var(--text); font-size: 1.12rem; font-weight: 500; letter-spacing: -0.01em; }
-  .tagline { margin: 12px 0 0; max-width: 340px; font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: 1.2rem; line-height: 1.45; color: var(--muted); }
+  .tagline { margin: 12px 0 0; max-width: 270px; font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: 1.2rem; line-height: 1.45; color: var(--muted); }
 
   .toc { margin-top: 56px; display: none; }
   .toc ol { list-style: none; margin: 0; padding: 0; }
@@ -117,7 +117,7 @@
   .links a:hover { color: var(--text); }
   .links a .arr { transition: transform .2s; display: inline-block; }
   .links a:hover .arr { transform: translate(2px, -2px); }
-  #theme-toggle { margin-left: auto; background: none; border: 1px solid var(--line); color: var(--muted); width: 34px; height: 34px;
+  #theme-toggle { margin-left: 4px; background: none; border: 1px solid var(--line); color: var(--muted); width: 34px; height: 34px;
     border-radius: 50%; cursor: pointer; display: grid; place-items: center; padding: 0; transition: color .2s, border-color .2s; }
   #theme-toggle:hover { color: var(--text); border-color: var(--faint); }
   #theme-toggle svg { width: 15px; height: 15px; }
@@ -265,16 +265,13 @@
     <section id="about" aria-label="About">
       <h2 class="sec-title">About</h2>
       <p>
-        At <a class="inline" href="https://www.poscodx.com" target="_blank" rel="noopener">POSCO DX</a>, I planned and designed an
-        <b>enterprise AI portal for about 2,000 employees</b> at POSCO International, including the orchestration agent that
-        coordinates its natural-language query agents. My focus is making LLM agents dependable in practice: routing each query
-        to the right agent, keeping internal and external retrieval separate, and standardizing outputs so every answer can be
-        traced to its sources.
+        At <a class="inline" href="https://www.poscodx.com" target="_blank" rel="noopener">POSCO DX</a>, I designed an
+        <b>enterprise AI portal for about 2,000 employees</b>, including the <b>orchestration agent</b> that routes each
+        query to the right LLM agent and keeps every answer traceable to its sources.
       </p>
       <p>
-        Before that, I spent nearly two years on enterprise integration across SAP and Salesforce. I hold a B.S. in
-        AI and Computer Science and Engineering from Handong Global University, and co-authored a paper at
-        <b>IEEE BigDataService 2023</b> from research at Purdue University with Prof. Eric T. Matson.
+        I hold a B.S. in AI and Computer Science from Handong Global University and co-authored an
+        <b>IEEE BigDataService 2023</b> paper from research at Purdue University.
       </p>
 
       <div class="question">
@@ -286,27 +283,15 @@
         <li class="pill">Multi-Agent Systems</li>
         <li class="pill">LLM Agents</li>
         <li class="pill">Planning and Reasoning</li>
-        <li class="pill">Agent Orchestration</li>
       </ul>
 
       <div class="stats">
-        <div class="stat"><span class="n">~2,000</span><span class="l">employees served by the AI portal I designed</span></div>
-        <div class="stat"><span class="n">2×</span><span class="l">1st place, POSCO DX internal hackathons</span></div>
-        <div class="stat"><span class="n">1 / 130</span><span class="l">POSCO Group Chairman's Award, new hires</span></div>
+        <div class="stat"><span class="n">~2,000</span><span class="l">users of the AI portal I designed</span></div>
+        <div class="stat"><span class="n">2×</span><span class="l">1st place, POSCO DX hackathons</span></div>
+        <div class="stat"><span class="n">1 / 130</span><span class="l">Chairman's Award among new hires</span></div>
       </div>
     </section>
 
-    <section id="news" aria-label="News">
-      <h2 class="sec-title">News</h2>
-      <h2 class="sec-label">News</h2>
-      <ul class="rows">
-        <li><span class="when">Dec 2025</span><span>Started building POSCO DX's enterprise AI portal on a LangGraph multi-agent architecture.</span></li>
-        <li><span class="when">2025</span><span>Won <b>1st place</b> at the POSCO DX AWS Hackathon.</span></li>
-        <li><span class="when">Dec 2024</span><span>Won <b>1st place</b> at the POSCO DX Generative AI Hackathon.</span></li>
-        <li><span class="when">Feb 2024</span><span>Received the POSCO Group Chairman's Award in new-hire training.</span></li>
-        <li><span class="when">Jul 2023</span><span>Our paper appeared at <i>IEEE BigDataService 2023</i> in Greece. I led the Q&amp;A.</span></li>
-      </ul>
-    </section>
 
     <section id="publications" aria-label="Publications">
       <h2 class="sec-title">Publications</h2>
@@ -351,54 +336,35 @@
           <div>
             <h3>Software Engineer · POSCO DX</h3>
             <ul class="desc">
-              <li>Planned and designed an enterprise AI portal for about 2,000 employees at POSCO International on a LangGraph multi-agent architecture, including the orchestration agent that coordinates its natural-language query agents.</li>
-              <li>Profiled agent latency and recommended a dedicated intent-classification API for query routing, which the team adopted.</li>
-              <li>Added plan validation that checks whether each agent is valid and executable before a plan runs, and built an evaluation set of 100 real user questions.</li>
-              <li>Earlier: built SAP RFC interfaces with 12 logistics providers, and owned the technical design of the order and fulfillment workstream in an enterprise CRM program, including its Salesforce–MyPosco–SAP integration architecture.</li>
+              <li>Designed a <b>LangGraph multi-agent AI portal</b> for about 2,000 employees, including the orchestration agent over its natural-language query agents.</li>
+              <li>Profiled agent latency and proposed a <b>dedicated intent-classification API</b> for query routing, which the team adopted.</li>
+              <li>Added pre-execution <b>plan validation</b> and built an <b>evaluation set of 100 real user questions</b>.</li>
+              <li>Earlier, built SAP RFC interfaces with <b>12 logistics providers</b> and owned the technical design of a Salesforce–SAP CRM workstream.</li>
             </ul>
-            <ul class="pills"><li class="pill">LangGraph</li><li class="pill">Multi-Agent</li><li class="pill">Query Routing</li><li class="pill">SAP RFC</li><li class="pill">Salesforce</li></ul>
+            <ul class="pills"><li class="pill">LangGraph</li><li class="pill">Multi-Agent</li><li class="pill">Query Routing</li><li class="pill">SAP</li><li class="pill">Salesforce</li></ul>
           </div>
         </li>
         <li class="card">
-          <span class="when">May — Nov 2023</span>
-          <div>
-            <h3>Intern · POSCO DX Youth IT Expert Academy <span class="award">Excellence Award</span></h3>
-            <p class="desc">Built an MSA-based driving information system on a team of four.</p>
-            <ul class="pills"><li class="pill">MSA</li><li class="pill">Spring</li><li class="pill">JPA</li><li class="pill">Kafka</li><li class="pill">React</li></ul>
-          </div>
-        </li>
-        <li class="card">
-          <span class="when">Sep — Dec 2022</span>
+          <span class="when">Fall 2022</span>
           <div>
             <h3>Visiting Research Student · Purdue University</h3>
-            <div class="sub">IITP K-SW Fall Program · Advisor: Prof. Eric T. Matson</div>
-            <ul class="desc">
-              <li>Built the routing algorithm and back end for Rabbit, a mobile app for safe route search based on ML crime-risk prediction.</li>
-              <li>Co-developed the research idea and paper with Purdue students; published at IEEE BigDataService 2023.</li>
-            </ul>
-            <ul class="pills"><li class="pill">ML</li><li class="pill">Flask</li><li class="pill">Spring</li><li class="pill">React Native</li></ul>
-          </div>
-        </li>
-        <li class="card">
-          <span class="when">Jun — Aug 2022</span>
-          <div>
-            <h3>Intern · Common Computer</h3>
-            <ul class="pills"><li class="pill">Docker</li><li class="pill">Node.js</li></ul>
+            <div class="sub">IITP K-SW Program · Advisor: Prof. Eric T. Matson</div>
+            <p class="desc">Built the routing algorithm and back end for a safe-route app based on ML crime-risk prediction, which led to our <b>IEEE BigDataService 2023</b> paper.</p>
           </div>
         </li>
         <li class="card">
           <span class="when">2021 — 2023</span>
           <div>
-            <h3>Undergraduate Member · WALab, Handong Global University</h3>
+            <h3>Undergraduate Member · WALab, Handong</h3>
             <div class="sub">Prof. Kwang Kim</div>
-            <p class="desc">Planned and built web and app services, entering a campus camp, hackathon, or contest nearly every break. Also a teaching assistant for six terms, including Open Source Software Lab, C Programming Lab, Java, and Web Camp.</p>
+            <p class="desc">Built web and app services and entered a hackathon or contest nearly every break. Teaching assistant for six terms.</p>
           </div>
         </li>
         <li class="card">
-          <span class="when">Dec 2021 — Feb 2022</span>
+          <span class="when">2021 — 2023</span>
           <div>
-            <h3>Project Intern · BizFlow</h3>
-            <p class="desc">Built websites on the company's in-house platform.</p>
+            <h3>Internships</h3>
+            <p class="desc">POSCO DX Youth IT Expert Academy (Excellence Award) · Common Computer · BizFlow</p>
           </div>
         </li>
       </ol>
@@ -411,24 +377,16 @@
         <li class="card">
           <span class="when">2022</span>
           <div>
-            <h3>Rabbit · Safe Route Recommendation</h3>
-            <p class="desc">A navigation app that finds safe paths using ML crime-risk prediction from urban and crime data. Basis of our IEEE paper. I built the algorithm and the back end.</p>
-            <ul class="pills"><li class="pill">React Native</li><li class="pill">Spring</li><li class="pill">Flask</li><li class="pill">ML</li></ul>
-          </div>
-        </li>
-        <li class="card">
-          <span class="when">2022</span>
-          <div>
             <h3><a href="https://github.com/gomster96/LearnTube" target="_blank" rel="noopener">LearnTube <span class="arr">↗</span></a><span class="award">Grand Prize</span></h3>
-            <p class="desc">Lets anyone build a classroom from YouTube videos, take lectures, and track progress. Grand Prize at the 31st Handong Capstone Festival, plus awards at the SW Festival and SW Talent Festival. I led planning and development on a team of five.</p>
-            <ul class="pills"><li class="pill">Spring</li><li class="pill">JPA</li><li class="pill">React</li><li class="pill">MySQL</li><li class="pill">YouTube Data API</li></ul>
+            <p class="desc">Build a classroom from YouTube videos and track learning progress. Led planning and development on a team of five; <b>Grand Prize</b> at the Handong Capstone Festival.</p>
+            <ul class="pills"><li class="pill">Spring</li><li class="pill">JPA</li><li class="pill">React</li><li class="pill">MySQL</li></ul>
           </div>
         </li>
         <li class="card">
           <span class="when">2023</span>
           <div>
             <h3>MSA-based Driving Information System<span class="award">Excellence Award</span></h3>
-            <p class="desc">Built at the POSCO DX Youth IT Expert Academy on a team of four.</p>
+            <p class="desc">Microservice system built at the POSCO DX Youth IT Expert Academy on a team of four.</p>
             <ul class="pills"><li class="pill">MSA</li><li class="pill">Kafka</li><li class="pill">Spring</li><li class="pill">React</li></ul>
           </div>
         </li>
@@ -436,16 +394,8 @@
           <span class="when">2022</span>
           <div>
             <h3><a href="https://github.com/seungjoonH/sthep" target="_blank" rel="noopener">StheP <span class="arr">↗</span></a><span class="award">Top Prize</span></h3>
-            <p class="desc">A Flutter app that won the Top Prize at the 2022 SW Festival Smart Application Contest.</p>
+            <p class="desc">Flutter app; <b>Top Prize</b> at the 2022 SW Festival Smart Application Contest.</p>
             <ul class="pills"><li class="pill">Flutter</li><li class="pill">Dart</li></ul>
-          </div>
-        </li>
-        <li class="card">
-          <span class="when">2022</span>
-          <div>
-            <h3>Medicine Map (약도)<span class="award">Kakao Sponsor Award</span></h3>
-            <p class="desc">A location-based web service for checking medicine inventory, with a medication guide. Built in a three-day hackathon.</p>
-            <ul class="pills"><li class="pill">Spring</li><li class="pill">JPA</li><li class="pill">React</li></ul>
           </div>
         </li>
       </ol>
@@ -457,22 +407,18 @@
       <h2 class="sec-label">Honors &amp; Awards</h2>
       <ul class="rows">
         <li><span class="when">2025</span><span><b>1st Place</b>, POSCO DX AWS Hackathon</span></li>
-        <li><span class="when">Dec 2024</span><span><b>1st Place</b>, POSCO DX Generative AI Hackathon</span></li>
-        <li><span class="when">Sep 2024</span><span>Executive Commendation, POSCO DX</span></li>
-        <li><span class="when">Feb 2024</span><span><b>POSCO Group Chairman's Award</b>, new-hire training (1 of 130)</span></li>
-        <li><span class="when">Nov 2023</span><span>Excellence Award, POSCO DX Youth IT Expert Academy</span></li>
-        <li><span class="when">Dec 2022</span><span>Award, SW Talent Festival (LearnTube)</span></li>
-        <li><span class="when">Nov 2022</span><span>Top Prize (StheP) and two Excellence Awards (LearnTube, Socratest), SW Festival Smart Application Contest</span></li>
-        <li><span class="when">Jun 2022</span><span>Sponsor Award (Kakao), SW-Centered University Joint Hackathon</span></li>
-        <li><span class="when">Jun 2022</span><span><b>Grand Prize</b>, 31st Handong Capstone Festival (LearnTube)</span></li>
-        <li><span class="when">Jan 2022</span><span>Award, BizFlow AppDev Contest (SelDia)</span></li>
-        <li><span class="when">2021</span><span>Awards, SW Festival Smart Application Contest (COTO, EV Search)</span></li>
+        <li><span class="when">2024</span><span><b>1st Place</b>, POSCO DX Generative AI Hackathon</span></li>
+        <li><span class="when">2024</span><span><b>POSCO Group Chairman's Award</b>, new-hire training (1 of 130)</span></li>
+        <li><span class="when">2024</span><span>Executive Commendation, POSCO DX</span></li>
+        <li><span class="when">2022</span><span>Grand Prize, Handong Capstone Festival</span></li>
+        <li><span class="when">2022</span><span>Top Prize, SW Festival Smart Application Contest</span></li>
+        <li><span class="when">2022</span><span>Sponsor Award (Kakao), SW-Centered University Joint Hackathon</span></li>
       </ul>
     </section>
 
-    <section id="education" aria-label="Education and Skills">
-      <h2 class="sec-title">Education &amp; Skills</h2>
-      <h2 class="sec-label">Education &amp; Skills</h2>
+    <section id="education" aria-label="Education">
+      <h2 class="sec-title">Education</h2>
+      <h2 class="sec-label">Education</h2>
       <ol class="cards">
         <li class="card">
           <span class="when">2019 — 2023</span>
@@ -482,15 +428,9 @@
           </div>
         </li>
       </ol>
-      <div class="skills" style="margin-top:20px;">
-        <div><h4>AI &amp; Agents</h4><ul class="pills"><li class="pill">LangGraph</li><li class="pill">Multi-agent orchestration</li><li class="pill">Query routing</li><li class="pill">Retrieval</li><li class="pill">Agent evaluation</li></ul></div>
-        <div><h4>Back End &amp; Integration</h4><ul class="pills"><li class="pill">Java</li><li class="pill">Spring Boot</li><li class="pill">JPA</li><li class="pill">MSA</li><li class="pill">Kafka</li><li class="pill">MySQL</li><li class="pill">SAP RFC</li><li class="pill">Salesforce</li></ul></div>
-        <div><h4>Front End &amp; Infra</h4><ul class="pills"><li class="pill">React</li><li class="pill">React Native</li><li class="pill">Flutter</li><li class="pill">Docker</li><li class="pill">Kubernetes</li></ul></div>
-      </div>
     </section>
 
     <footer>
-      <p>Hand-coded in a single HTML file and hosted on GitHub Pages.</p>
       <p>Last updated November 2026.</p>
     </footer>
   </main>
