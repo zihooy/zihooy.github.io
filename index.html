@@ -175,6 +175,8 @@
 
   .when-logo { display: block; margin-top: 14px; max-width: 92px; max-height: 30px; width: auto; height: auto; object-fit: contain; }
   :root[data-theme="dark"] .when-logo { background: #fff; padding: 4px 6px; border-radius: 6px; box-sizing: content-box; }
+  .when-logo.seal { max-height: 44px; }
+  :root[data-theme="dark"] .when-logo.seal { background: none; padding: 0; }
   @media (max-width: 639px) { .when-logo { display: inline-block; vertical-align: middle; margin: 0 0 0 10px; max-height: 18px; max-width: 70px; } }
   .proj { grid-template-columns: 1fr; }
   @media (min-width: 640px) { .proj { grid-template-columns: 168px 1fr; gap: 24px; } }
@@ -307,7 +309,7 @@
           </div>
         </li>
         <li class="card">
-          <span class="when">2021 — 2023<img class="when-logo" src="images/logos/walab.png" alt="WALab" onerror="this.remove()"></span>
+          <span class="when">2021 — 2023<img class="when-logo seal" src="images/logos/handong-seal.png" alt="Handong Global University" onerror="this.remove()"></span>
           <div>
             <h3>Undergraduate Member · WALab, Handong</h3>
             <p class="desc">Shipped web and app services through campus labs, hackathons, and contests.</p>
