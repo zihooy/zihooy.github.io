@@ -245,14 +245,14 @@
       <img class="avatar" src="images/profile.jpg" alt="Jihu Yang" onerror="this.remove()">
       <h1><a href="/">Jihu Yang</a><span class="kname">양지후</span></h1>
       <p class="role">Software Engineer<br><span style="color:var(--muted)">POSCO DX</span></p>
-      <p class="tagline">I design LLM agent systems that work inside real enterprise infrastructure.</p>
+      <p class="tagline">I build LLM agent systems that work in production.</p>
 
       <nav class="toc" aria-label="Sections">
         <ol>
           <li><a href="#about">About</a></li>
-          <li><a href="#publications">Publications</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#publications">Publications</a></li>
           <li><a href="#honors">Honors</a></li>
         </ol>
       </nav>
@@ -274,34 +274,91 @@
     <section id="about" aria-label="About">
       <h2 class="sec-title">About</h2>
       <p>
-        At <a class="inline" href="https://www.poscodx.com" target="_blank" rel="noopener">POSCO DX</a>, I designed an
-        <b>enterprise AI portal for about 2,000 employees</b>, including the <b>orchestration agent</b> that routes each
-        query to the right LLM agent and keeps every answer traceable to its sources.
+        I'm a software engineer at <a class="inline" href="https://www.poscodx.com" target="_blank" rel="noopener">POSCO DX</a>,
+        where I design LLM agent systems for enterprise use. Most recently, I built the orchestration layer of an
+        <b>AI portal used by about 2,000 employees</b>: routing each question to the right agent and keeping every answer
+        traceable to its sources.
       </p>
       <p>
-        I hold a B.S. in AI and Computer Science from Handong Global University and co-authored an
-        <b>IEEE BigDataService 2023</b> paper from research at Purdue University.
+        I'm most interested in making multi-agent systems hold up when individual agents fail.
       </p>
-
-      <div class="question">
-        <span class="q-label">Question I'm working on</span>
-        <p>When one agent in a fixed plan fails or times out, how should an orchestrator revise the plan, and how can it tell the user how far to trust the answer it returns?</p>
-      </div>
-
-      <ul class="pills" aria-label="Research interests">
-        <li class="pill">Multi-Agent Systems</li>
-        <li class="pill">LLM Agents</li>
-        <li class="pill">Planning and Reasoning</li>
-      </ul>
-
-      <div class="stats">
-        <div class="stat"><span class="n">~2,000</span><span class="l">users of the AI portal I designed</span></div>
-        <div class="stat"><span class="n">2×</span><span class="l">1st place, POSCO DX hackathons</span></div>
-        <div class="stat"><span class="n">1 / 130</span><span class="l">Chairman's Award among new hires</span></div>
-      </div>
     </section>
 
 
+
+    <section id="experience" aria-label="Experience">
+      <h2 class="sec-title">Experience</h2>
+      <h2 class="sec-label">Experience</h2>
+      <ol class="cards">
+        <li class="card">
+          <span class="when">2023 — Now<img class="when-logo" src="images/logos/poscodx.png" alt="POSCO DX" onerror="this.remove()"></span>
+          <div>
+            <h3>Software Engineer · POSCO DX</h3>
+            <p class="desc">Designed a LangGraph multi-agent AI portal for about 2,000 employees, including the agent that routes and coordinates every query. Before that, built SAP and Salesforce integrations for logistics and CRM.</p>
+            <ul class="pills"><li class="pill">LangGraph</li><li class="pill">LLM Agents</li><li class="pill">SAP</li><li class="pill">Salesforce</li></ul>
+          </div>
+        </li>
+        <li class="card">
+          <span class="when">Fall 2022<img class="when-logo" src="images/logos/purdue.png" alt="Purdue University" onerror="this.remove()"></span>
+          <div>
+            <h3>Visiting Research Student · Purdue University</h3>
+            <p class="desc">Built the routing engine for a safe-route app driven by crime-risk prediction, published at IEEE BigDataService 2023.</p>
+            <ul class="pills"><li class="pill">ML</li><li class="pill">Flask</li><li class="pill">Spring</li></ul>
+          </div>
+        </li>
+        <li class="card">
+          <span class="when">2021 — 2023<img class="when-logo" src="images/logos/walab.png" alt="WALab" onerror="this.remove()"></span>
+          <div>
+            <h3>Undergraduate Member · WALab, Handong</h3>
+            <p class="desc">Shipped web and app services through campus labs, hackathons, and contests.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects" aria-label="Projects">
+      <h2 class="sec-title">Projects</h2>
+      <h2 class="sec-label">Selected Projects</h2>
+      <ol class="cards">
+        <li class="card proj">
+          <img class="proj-thumb" src="images/projects/learntube.jpg" alt="LearnTube landing page" loading="lazy">
+          <div>
+            <div class="meta">2022</div>
+            <h3><a href="https://github.com/gomster96/LearnTube" target="_blank" rel="noopener">LearnTube <span class="arr">↗</span></a><span class="award">Grand Prize</span></h3>
+            <p class="desc">Turn YouTube videos into a course and track progress.</p>
+            <ul class="pills"><li class="pill">Spring</li><li class="pill">JPA</li><li class="pill">React</li><li class="pill">MySQL</li></ul>
+          </div>
+        </li>
+        <li class="card proj">
+          <img class="proj-thumb" src="images/projects/msa.jpg" alt="Dashboard of the MSA-based driving information system on laptop and phone" loading="lazy">
+          <div>
+            <div class="meta">2023</div>
+            <h3>MSA-based Driving Information System<span class="award">Excellence Award</span></h3>
+            <p class="desc">Microservice platform with web and mobile dashboards.</p>
+            <ul class="pills"><li class="pill">MSA</li><li class="pill">Kafka</li><li class="pill">Spring</li><li class="pill">React</li></ul>
+          </div>
+        </li>
+        <li class="card proj">
+          <img class="proj-thumb" src="images/projects/sthep.jpg" alt="StheP app screens" loading="lazy">
+          <div>
+            <div class="meta">2022</div>
+            <h3><a href="https://github.com/seungjoonH/sthep" target="_blank" rel="noopener">StheP <span class="arr">↗</span></a><span class="award">Top Prize</span></h3>
+            <p class="desc">A Q&amp;A app where anyone can ask and answer questions.</p>
+            <ul class="pills"><li class="pill">Flutter</li><li class="pill">Dart</li></ul>
+          </div>
+        </li>
+        <li class="card proj">
+          <img class="proj-thumb" src="images/projects/medicine-map.jpg" alt="Medicine Map service illustration" loading="lazy">
+          <div>
+            <div class="meta">2022</div>
+            <h3>Medicine Map (약도)<span class="award">Kakao Sponsor Award</span></h3>
+            <p class="desc">Find medicine in stock at nearby pharmacies and stores.</p>
+            <ul class="pills"><li class="pill">Spring</li><li class="pill">JPA</li><li class="pill">React</li></ul>
+          </div>
+        </li>
+      </ol>
+      <a class="more" href="https://github.com/zihooy" target="_blank" rel="noopener">More on GitHub <span class="arr">→</span></a>
+    </section>
     <section id="publications" aria-label="Publications">
       <h2 class="sec-title">Publications</h2>
       <h2 class="sec-label">Publications</h2>
@@ -315,7 +372,7 @@
             <h3><a href="https://ieeexplore.ieee.org/document/10233968" target="_blank" rel="noopener">Safe Route Recommendation based on Crime Risk Prediction with Urban and Crime Data <span class="arr">↗</span></a></h3>
             <div class="authors">Daye Kim, Juwon Baek, <span class="me">Jihu Yang</span>, Hyun Roh, Heewon Jeong, Bryanna Ruiz, Minji Lee, Eric T. Matson</div>
             <div class="venue"><b>IEEE BigDataService</b> 2023 · Greece</div>
-            <p class="desc">Predicts crime risk from urban and crime data and routes around it. I built the risk-weighted Dijkstra routing and recommendation API, which cut predicted route risk by about 50% with routes only about 5% longer, and made the risk map in Fig. 4.</p>
+            <p class="desc">Routes around predicted crime risk. My routing cut route risk by about 50% for about 5% longer trips.</p>
             <div class="pub-actions">
               <a class="btn" href="https://ieeexplore.ieee.org/document/10233968" target="_blank" rel="noopener">Paper</a>
               <button class="btn" type="button" aria-expanded="false" data-bib>BibTeX</button>
@@ -336,104 +393,14 @@
       </ol>
     </section>
 
-    <section id="experience" aria-label="Experience">
-      <h2 class="sec-title">Experience</h2>
-      <h2 class="sec-label">Experience</h2>
-      <ol class="cards">
-        <li class="card">
-          <span class="when">2023 — Now<img class="when-logo" src="images/logos/poscodx.png" alt="POSCO DX" onerror="this.remove()"></span>
-          <div>
-            <h3>Software Engineer · POSCO DX</h3>
-            <ul class="desc">
-              <li>Designed a <b>LangGraph multi-agent AI portal</b> for about 2,000 employees, including the orchestration agent over its natural-language query agents.</li>
-              <li>Profiled agent latency and proposed a <b>dedicated intent-classification API</b> for query routing, which the team adopted.</li>
-              <li>Added pre-execution <b>plan validation</b> and built an <b>evaluation set of 100 real user questions</b>.</li>
-              <li>Earlier, built SAP RFC interfaces with <b>12 logistics providers</b> and owned the technical design of a Salesforce–SAP CRM workstream.</li>
-            </ul>
-            <ul class="pills"><li class="pill">LangGraph</li><li class="pill">Multi-Agent</li><li class="pill">Query Routing</li><li class="pill">SAP</li><li class="pill">Salesforce</li></ul>
-          </div>
-        </li>
-        <li class="card">
-          <span class="when">Fall 2022<img class="when-logo" src="images/logos/purdue.png" alt="Purdue University" onerror="this.remove()"></span>
-          <div>
-            <h3>Visiting Research Student · Purdue University</h3>
-            <div class="sub">IITP K-SW Program · Advisor: Prof. Eric T. Matson</div>
-            <p class="desc">Built the routing algorithm and back end for a safe-route app based on ML crime-risk prediction, which led to our <b>IEEE BigDataService 2023</b> paper.</p>
-          </div>
-        </li>
-        <li class="card">
-          <span class="when">2021 — 2023<img class="when-logo" src="images/logos/walab.png" alt="WALab" onerror="this.remove()"></span>
-          <div>
-            <h3>Undergraduate Member · WALab, Handong</h3>
-            <div class="sub">Prof. Kwang Kim</div>
-            <p class="desc">Built web and app services and entered a hackathon or contest nearly every break. Teaching assistant for six terms.</p>
-          </div>
-        </li>
-        <li class="card">
-          <span class="when">2021 — 2023</span>
-          <div>
-            <h3>Internships</h3>
-            <p class="desc">POSCO DX Youth IT Expert Academy (Excellence Award) · Common Computer · BizFlow</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section id="projects" aria-label="Projects">
-      <h2 class="sec-title">Projects</h2>
-      <h2 class="sec-label">Selected Projects</h2>
-      <ol class="cards">
-        <li class="card proj">
-          <img class="proj-thumb" src="images/projects/learntube.jpg" alt="LearnTube landing page" loading="lazy">
-          <div>
-            <div class="meta">2022 · WALab</div>
-            <h3><a href="https://github.com/gomster96/LearnTube" target="_blank" rel="noopener">LearnTube <span class="arr">↗</span></a><span class="award">Grand Prize</span></h3>
-            <p class="desc">Build a classroom from YouTube videos and track learning progress. Led planning and development on a team of five; <b>Grand Prize</b> at the Handong Capstone Festival.</p>
-            <ul class="pills"><li class="pill">Spring</li><li class="pill">JPA</li><li class="pill">React</li><li class="pill">MySQL</li></ul>
-          </div>
-        </li>
-        <li class="card proj">
-          <img class="proj-thumb" src="images/projects/msa.jpg" alt="Dashboard of the MSA-based driving information system on laptop and phone" loading="lazy">
-          <div>
-            <div class="meta">2023 · POSCO DX Academy</div>
-            <h3>MSA-based Driving Information System<span class="award">Excellence Award</span></h3>
-            <p class="desc">Microservice system with web and mobile dashboards, built on a team of four.</p>
-            <ul class="pills"><li class="pill">MSA</li><li class="pill">Kafka</li><li class="pill">Spring</li><li class="pill">React</li></ul>
-          </div>
-        </li>
-        <li class="card proj">
-          <img class="proj-thumb" src="images/projects/sthep.jpg" alt="StheP app screens" loading="lazy">
-          <div>
-            <div class="meta">2022</div>
-            <h3><a href="https://github.com/seungjoonH/sthep" target="_blank" rel="noopener">StheP <span class="arr">↗</span></a><span class="award">Top Prize</span></h3>
-            <p class="desc">A Q&amp;A app where anyone can ask and answer questions freely. <b>Top Prize</b> at the 2022 SW Festival Smart Application Contest.</p>
-            <ul class="pills"><li class="pill">Flutter</li><li class="pill">Dart</li></ul>
-          </div>
-        </li>
-        <li class="card proj">
-          <img class="proj-thumb" src="images/projects/medicine-map.jpg" alt="Medicine Map service illustration" loading="lazy">
-          <div>
-            <div class="meta">2022 · 3-day hackathon</div>
-            <h3>Medicine Map (약도)<span class="award">Kakao Sponsor Award</span></h3>
-            <p class="desc">Location-based search for medicine stock at nearby pharmacies and convenience stores, with usage guides.</p>
-            <ul class="pills"><li class="pill">Spring</li><li class="pill">JPA</li><li class="pill">React</li></ul>
-          </div>
-        </li>
-      </ol>
-      <a class="more" href="https://github.com/zihooy" target="_blank" rel="noopener">More on GitHub <span class="arr">→</span></a>
-    </section>
-
-    <section id="honors" aria-label="Honors and Awards">
+    <section id="honors" aria-label="Honors">
       <h2 class="sec-title">Honors</h2>
-      <h2 class="sec-label">Honors &amp; Awards</h2>
+      <h2 class="sec-label">Honors</h2>
       <ul class="rows">
         <li><span class="when">2025</span><span><b>1st Place</b>, POSCO DX AWS Hackathon</span></li>
         <li><span class="when">2024</span><span><b>1st Place</b>, POSCO DX Generative AI Hackathon</span></li>
-        <li><span class="when">2024</span><span><b>POSCO Group Chairman's Award</b>, new-hire training (1 of 130)</span></li>
-        <li><span class="when">2024</span><span>Executive Commendation, POSCO DX</span></li>
+        <li><span class="when">2024</span><span>POSCO Group Chairman's Award (1 of 130 new hires)</span></li>
         <li><span class="when">2022</span><span>Grand Prize, Handong Capstone Festival</span></li>
-        <li><span class="when">2022</span><span>Top Prize, SW Festival Smart Application Contest</span></li>
-        <li><span class="when">2022</span><span>Sponsor Award (Kakao), SW-Centered University Joint Hackathon</span></li>
       </ul>
     </section>
 
@@ -445,7 +412,7 @@
           <span class="when">2019 — 2023<img class="when-logo" src="images/logos/handong.png" alt="Handong Global University" onerror="this.remove()"></span>
           <div>
             <h3>B.S. in AI and Computer Science and Engineering</h3>
-            <div class="sub">Handong Global University · Pohang, Korea</div>
+            <div class="sub">Handong Global University</div>
           </div>
         </li>
       </ol>
