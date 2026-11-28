@@ -131,7 +131,12 @@
     section { margin-bottom: 64px; }
   }
 
-  #about p { margin: 0 0 16px; font-size: 1.04rem; }
+  #about { max-width: 36em; }
+  #about .lead { margin: 0 0 22px; font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto; font-weight: 400;
+    font-size: 1.42rem; line-height: 1.45; letter-spacing: -0.01em; color: var(--text); }
+  #about .lead em { font-style: italic; color: var(--accent); }
+  #about p { margin: 0 0 14px; font-size: 1rem; line-height: 1.75; color: var(--body); }
+  #about p b { font-weight: 600; }
 
   /* tags: quiet, not pills */
   .pills { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 12px 0 0; padding: 0; list-style: none; font-family: "IBM Plex Mono", monospace; font-size: .74rem; color: var(--muted); }
@@ -240,14 +245,16 @@
 
     <section id="about" aria-label="About">
       <h2 class="sec-title">About</h2>
-      <p>
-        I'm a software engineer at <a class="inline" href="https://www.poscodx.com" target="_blank" rel="noopener">POSCO DX</a>,
-        where I build LLM agent systems for the enterprise. I architected the LangGraph orchestration layer behind an
-        <b>AI portal used by about 2,000 employees</b>, connecting 6+ agents over internal data.
+      <p class="lead">
+        I build LLM agent systems at <a class="inline" href="https://www.poscodx.com" target="_blank" rel="noopener">POSCO DX</a>,
+        and I care most about <em>multi-agent systems that hold up when individual agents fail.</em>
       </p>
       <p>
-        Before AI, I built the integrations that keep steel sales and logistics running: SAP, Salesforce, and Oracle.
-        I'm most interested in making multi-agent systems hold up when individual agents fail.
+        I architected the LangGraph orchestration layer behind an <b>AI portal used by about 2,000 employees</b>,
+        connecting 6+ agents over internal data.
+      </p>
+      <p>
+        Before AI, I built the SAP, Salesforce, and Oracle integrations that keep steel sales and logistics running.
       </p>
     </section>
 
