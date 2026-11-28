@@ -279,11 +279,11 @@
       <h2 class="sec-title">About</h2>
       <p>
         I'm a software engineer at <a class="inline" href="https://www.poscodx.com" target="_blank" rel="noopener">POSCO DX</a>,
-        where I design LLM agent systems for enterprise use. Most recently, I built the orchestration layer of an
-        <b>AI portal used by about 2,000 employees</b>: routing each question to the right agent and keeping every answer
-        traceable to its sources.
+        where I build LLM agent systems for the enterprise. I architected the LangGraph orchestration layer behind an
+        <b>AI portal used by about 2,000 employees</b>, connecting 6+ agents over internal data.
       </p>
       <p>
+        Before AI, I built the integrations that keep steel sales and logistics running: SAP, Salesforce, and Oracle.
         I'm most interested in making multi-agent systems hold up when individual agents fail.
       </p>
     </section>
@@ -295,12 +295,12 @@
       <h2 class="sec-label">Publications</h2>
       <ol class="cards">
         <li class="card pub has-thumb">
-          <div class="thumb venue-tile"><img src="images/logos/ieee.png" alt="IEEE"></div>
+          <div class="thumb venue-tile"><img src="images/logos/cisose.png" alt="IEEE CISOSE 2023"></div>
           <div>
             <h3><a href="https://ieeexplore.ieee.org/document/10233968" target="_blank" rel="noopener">Safe Route Recommendation based on Crime Risk Prediction with Urban and Crime Data <span class="arr">↗</span></a></h3>
             <div class="authors">Daye Kim, Juwon Baek, <span class="me">Jihu Yang</span>, Hyun Roh, Heewon Jeong, Bryanna Ruiz, Minji Lee, Eric T. Matson</div>
-            <div class="venue"><b>IEEE BigDataService</b> 2023 · Greece</div>
-            <p class="desc">Routes around predicted crime risk. My routing cut route risk by about 50% for about 5% longer trips.</p>
+            <div class="venue"><b>IEEE BigDataService</b> 2023, part of IEEE CISOSE · Athens, Greece</div>
+            <p class="desc">Pedestrian routing that avoids predicted crime risk. I built the risk-weighted routing and API, cutting predicted route risk by ~50% for ~5% longer routes.</p>
             <div class="pub-actions">
               <a class="btn" href="https://ieeexplore.ieee.org/document/10233968" target="_blank" rel="noopener">Paper</a>
               <button class="btn" type="button" aria-expanded="false" data-bib>BibTeX</button>
@@ -328,23 +328,30 @@
           <span class="when">2023 — Now<img class="when-logo" src="images/logos/poscodx.png" alt="POSCO DX" onerror="this.remove()"></span>
           <div>
             <h3>Software Engineer · POSCO DX</h3>
-            <p class="desc">Designed a LangGraph multi-agent AI portal for about 2,000 employees, including the agent that routes and coordinates every query. Before that, built SAP and Salesforce integrations for logistics and CRM.</p>
-            <ul class="pills"><li class="pill">LangGraph</li><li class="pill">LLM Agents</li><li class="pill">SAP</li><li class="pill">Salesforce</li></ul>
+            <p class="desc">Build LLM agent systems and the enterprise integrations behind steel sales and logistics.</p>
+            <ul class="pills"><li class="pill">LangGraph</li><li class="pill">Python</li><li class="pill">SAP</li><li class="pill">Salesforce</li></ul>
           </div>
         </li>
         <li class="card">
           <span class="when">Fall 2022<img class="when-logo" src="images/logos/purdue.png" alt="Purdue University" onerror="this.remove()"></span>
           <div>
             <h3>Visiting Research Student · Purdue University</h3>
-            <p class="desc">Built the routing engine for a safe-route app driven by crime-risk prediction, published at IEEE BigDataService 2023.</p>
-            <ul class="pills"><li class="pill">ML</li><li class="pill">Flask</li><li class="pill">Spring</li></ul>
+            <p class="desc">Pedestrian routing with crime-risk prediction, advised by Prof. Eric T. Matson. Published at IEEE BigDataService 2023.</p>
           </div>
         </li>
         <li class="card">
-          <span class="when">2021 — 2023<img class="when-logo" src="images/logos/handong-en.png" alt="Handong Global University" onerror="this.remove()"></span>
+          <span class="when">Summer 2022</span>
           <div>
-            <h3>Undergraduate Member · WALab, Handong</h3>
-            <p class="desc">Shipped web and app services through campus labs, hackathons, and contests.</p>
+            <h3>Software Development Intern · Common Computer</h3>
+            <p class="desc">Built a GPU monitor that detects crypto mining.</p>
+            <ul class="pills"><li class="pill">JavaScript</li><li class="pill">Docker</li><li class="pill">Kubernetes</li></ul>
+          </div>
+        </li>
+        <li class="card">
+          <span class="when">Winter 2021</span>
+          <div>
+            <h3>Software Development Intern · BizFlow</h3>
+            <p class="desc">Built a website on the company's in-house platform, remotely for a U.S.-based team.</p>
           </div>
         </li>
       </ol>
@@ -354,40 +361,44 @@
       <h2 class="sec-title">Projects</h2>
       <h2 class="sec-label">Selected Projects</h2>
       <ol class="cards">
-        <li class="card proj">
-          <img class="proj-thumb" src="images/projects/learntube.jpg" alt="LearnTube landing page" loading="lazy">
+        <li class="card">
+          <span class="when">2025 — Now</span>
           <div>
-            <div class="meta">2022</div>
-            <h3><a href="https://github.com/gomster96/LearnTube" target="_blank" rel="noopener">LearnTube <span class="arr">↗</span></a><span class="award">Grand Prize</span></h3>
-            <p class="desc">Turn YouTube videos into a course and track progress.</p>
-            <ul class="pills"><li class="pill">Spring</li><li class="pill">JPA</li><li class="pill">React</li><li class="pill">MySQL</li></ul>
+            <h3>Enterprise AI Portal &amp; Multi-Agent Orchestration</h3>
+            <p class="desc">LangGraph orchestration layer connecting 6+ agents over internal data for ~2,000 employees. Raised intent-routing accuracy from <b>85% to 95%</b> on 100 real user queries with few-shot examples.</p>
+            <ul class="pills"><li class="pill">LangGraph</li><li class="pill">LLM Agents</li><li class="pill">RAG</li><li class="pill">Python</li></ul>
           </div>
         </li>
-        <li class="card proj">
-          <img class="proj-thumb" src="images/projects/msa.jpg" alt="Dashboard of the MSA-based driving information system on laptop and phone" loading="lazy">
+        <li class="card">
+          <span class="when">2025</span>
           <div>
-            <div class="meta">2023</div>
-            <h3>MSA-based Driving Information System<span class="award">Excellence Award</span></h3>
-            <p class="desc">Microservice platform with web and mobile dashboards.</p>
-            <ul class="pills"><li class="pill">MSA</li><li class="pill">Kafka</li><li class="pill">Spring</li><li class="pill">React</li></ul>
+            <h3>Incident Detection Agent<span class="award">1st Place</span></h3>
+            <p class="desc">Won the POSCO DX AWS Hackathon as a team, with a trip to AWS re:Invent.</p>
+            <ul class="pills"><li class="pill">AWS</li><li class="pill">LLM Agents</li></ul>
           </div>
         </li>
-        <li class="card proj">
-          <img class="proj-thumb" src="images/projects/sthep.jpg" alt="StheP app screens" loading="lazy">
+        <li class="card">
+          <span class="when">2024</span>
           <div>
-            <div class="meta">2022</div>
-            <h3><a href="https://github.com/seungjoonH/sthep" target="_blank" rel="noopener">StheP <span class="arr">↗</span></a><span class="award">Top Prize</span></h3>
-            <p class="desc">A Q&amp;A app where anyone can ask and answer questions.</p>
-            <ul class="pills"><li class="pill">Flutter</li><li class="pill">Dart</li></ul>
+            <h3>Voice AI Agent for Caller Requests<span class="award">1st Place</span></h3>
+            <p class="desc">Won the POSCO DX Generative AI Hackathon as a team.</p>
+            <ul class="pills"><li class="pill">Generative AI</li><li class="pill">Voice</li></ul>
           </div>
         </li>
-        <li class="card proj">
-          <img class="proj-thumb" src="images/projects/medicine-map.jpg" alt="Medicine Map service illustration" loading="lazy">
+        <li class="card">
+          <span class="when">POSCO DX</span>
           <div>
-            <div class="meta">2022</div>
-            <h3>Medicine Map (약도)<span class="award">Kakao Sponsor Award</span></h3>
-            <p class="desc">Find medicine in stock at nearby pharmacies and stores.</p>
-            <ul class="pills"><li class="pill">Spring</li><li class="pill">JPA</li><li class="pill">React</li></ul>
+            <h3>Domestic Steel Logistics Integration<span class="award">Executive Commendation</span></h3>
+            <p class="desc">Designed and built SAP RFC interfaces in ABAP connecting <b>12 logistics providers</b>.</p>
+            <ul class="pills"><li class="pill">SAP RFC</li><li class="pill">ABAP</li></ul>
+          </div>
+        </li>
+        <li class="card">
+          <span class="when">POSCO DX</span>
+          <div>
+            <h3>Enterprise CRM for Steel Sales</h3>
+            <p class="desc">Designed the data model and SAP/Oracle interfaces for a Salesforce CRM.</p>
+            <ul class="pills"><li class="pill">Salesforce</li><li class="pill">SAP</li><li class="pill">Oracle</li></ul>
           </div>
         </li>
       </ol>
@@ -398,10 +409,11 @@
       <h2 class="sec-title">Honors</h2>
       <h2 class="sec-label">Honors</h2>
       <ul class="rows">
-        <li><span class="when">2025</span><span><b>1st Place</b>, POSCO DX AWS Hackathon</span></li>
+        <li><span class="when">2025</span><span><b>1st Place</b>, POSCO DX AWS Hackathon · trip to AWS re:Invent</span></li>
         <li><span class="when">2024</span><span><b>1st Place</b>, POSCO DX Generative AI Hackathon</span></li>
+        <li><span class="when">2024</span><span>Executive Commendation, POSCO DX</span></li>
         <li><span class="when">2024</span><span>POSCO Group Chairman's Award (1 of 130 new hires)</span></li>
-        <li><span class="when">2022</span><span>Grand Prize, Handong Capstone Festival</span></li>
+        <li><span class="when">2022</span><span>Grand Prize, Handong Capstone Festival (LearnTube)</span></li>
       </ul>
     </section>
 
