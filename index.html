@@ -97,7 +97,7 @@
   .kname { display: block; margin-top: 10px; font-family: "IBM Plex Sans", sans-serif; font-size: 0.9rem; color: var(--faint); font-weight: 500; letter-spacing: .08em; }
   .role { margin: 12px 0 0; color: var(--text); font-size: 0.98rem; font-weight: 500; line-height: 1.5; }
   .role span { color: var(--muted) !important; font-weight: 400; }
-  .tagline { margin: 12px 0 0; font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.02rem; line-height: 1.4; color: var(--accent); }
+  .tagline { margin: 6px 0 0; font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.02rem; line-height: 1.4; color: var(--accent); }
 
   .toc { margin-top: 24px; padding: 18px 4px 0; border-top: 1px solid var(--line); display: none; }
   .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
@@ -132,6 +132,7 @@
   #about .lead em { font-style: italic; color: var(--accent); }
   #about p { margin: 0 0 14px; font-size: 1rem; line-height: 1.75; color: var(--body); }
   #about p b { font-weight: 600; }
+  #about p em { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.08em; color: var(--accent); }
 
   /* tags: quiet, not pills */
   .pills { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 12px 0 0; padding: 0; list-style: none; font-size: .84rem; color: var(--muted); }
@@ -160,6 +161,9 @@
   .card:hover h3 .arr { transform: translate(2px, -2px); }
   .card .sub { color: var(--muted); font-size: .95rem; margin-top: 1px; }
   .card .desc { margin: 8px 0 0; font-size: 1rem; line-height: 1.7; }
+  .facts { margin: 8px 0 0; padding-left: 1.1em; font-size: .97rem; line-height: 1.65; }
+  .facts li { margin: 2px 0; }
+  .facts li::marker { color: var(--accent); }
 
   .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; color: var(--text); font-weight: 500; font-size: .92rem;
     border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
@@ -245,6 +249,7 @@
         <div class="ptext">
           <h1><a href="/">Jihu Yang</a><span class="kname">양지후</span></h1>
           <p class="role">Software Engineer at POSCO DX</p>
+          <p class="tagline">I build LLM multi-agent systems.</p>
           <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Seoul, Korea</p>
         </div>
       </div>
@@ -262,7 +267,7 @@
           <li><a href="#experience">Experience</a></li>
           <li><a href="#publications">Publications</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#honors">Honors</a></li>
+          <li><a href="#education">Education</a></li>
         </ol>
       </nav>
     </div>
@@ -275,20 +280,17 @@
       <h2 class="sec-title">About</h2>
       <h2 class="sec-label">About</h2>
       <p class="lead">
-        At <a class="inline" href="https://www.poscodx.com/eng/" target="_blank" rel="noopener">POSCO DX</a>, I build the orchestration layer of an enterprise AI portal.
-        I want to know <em>when a multi-agent system should trust a result, and when it should verify it.</em>
+        I build LLM multi-agent systems at <a class="inline" href="https://www.poscodx.com/eng/" target="_blank" rel="noopener">POSCO DX</a>,
+        the IT company of Korea's POSCO Group.
       </p>
       <p>
-        Since December 2025, I have designed the LangGraph layer that turns an employee's request into a dependency graph
-        over <b>six independently developed agents</b>. About <b>2,000 employees</b> have access, and the portal handled
-        9,540 queries in one week in November 2026.
+        Since December 2025, I have designed the orchestration layer of the company's AI portal, which coordinates
+        six agents over internal data for about 2,000 employees. Before that, I built the SAP, Salesforce, and Oracle
+        integrations behind steel sales and logistics.
       </p>
       <p>
-        On 103 real queries from sales employees, routing was 94% correct, but only <b>57% of answers were fully correct</b>.
-        Twenty-one wrong or incomplete answers raised no error at all. These silent failures are what I want to study in graduate school.
-      </p>
-      <p>
-        Before AI, I built the SAP, Salesforce, and Oracle integrations that keep steel sales and logistics running.
+        Running it in production showed me that an agent can be chosen correctly and still return a wrong answer without
+        raising an error. The question I want to work on next is <em>when a multi-agent system should trust a result, and when it should verify it.</em>
       </p>
     </section>
 
@@ -303,8 +305,7 @@
           <div>
             <div class="org-head"><h3><a href="https://www.poscodx.com/eng/" target="_blank" rel="noopener">POSCO DX <span class="arr">↗</span></a></h3><span class="when">Nov 2023 — Now</span></div>
             <div class="sub">Software Engineer</div>
-            <p class="desc">Design and build the multi-agent orchestration layer of the company's AI portal. Earlier, built the enterprise integrations behind steel sales and logistics.</p>
-            <ul class="pills"><li class="pill">LangGraph</li><li class="pill">Python</li><li class="pill">SAP</li><li class="pill">Salesforce</li></ul>
+            <p class="desc">AI portal orchestration since 2025, and enterprise integrations for steel sales and logistics before that. Details under Projects.</p>
           </div>
         </li>
         <li class="card org">
@@ -382,9 +383,13 @@
           <span class="when">Dec 2025 — Now</span>
           <div>
             <h3>Enterprise AI Portal &amp; Multi-Agent Orchestration</h3>
-            <p class="desc">A planner that represents each request as a DAG over six agents, and an executor that runs independent steps in parallel.
-              Raised intent routing from <b>85% to 95%</b> on 100 queries with few-shot prompting, and cut mean latency from <b>58 s to 26 s</b> across 9 scenarios.
-              An end-to-end review of 103 queries found 21 silent failures.</p>
+            <p class="desc">Orchestration layer for an AI portal used by about 2,000 employees (9,540 queries in one week, Nov 2026).
+              The planner turns each request into a dependency graph over six agents, and the executor runs independent steps in parallel.</p>
+            <ul class="facts">
+              <li>Intent routing: <b>85% → 95%</b> on 100 queries, with few-shot prompting</li>
+              <li>Mean latency: <b>58 s → 26 s</b> across 9 scenarios</li>
+              <li>End-to-end review of 103 queries: 94% correct routing, but only <b>57%</b> fully correct answers; 21 wrong answers raised no error</li>
+            </ul>
             <ul class="pills"><li class="pill">LangGraph</li><li class="pill">LLM Agents</li><li class="pill">RAG</li><li class="pill">Python</li></ul>
           </div>
         </li>
@@ -422,17 +427,6 @@
         </li>
       </ol>
       <a class="more" href="https://github.com/zihooy" target="_blank" rel="noopener">More on GitHub <span class="arr">→</span></a>
-    </section>
-
-    <section id="honors" aria-label="Honors">
-      <h2 class="sec-title">Honors</h2>
-      <h2 class="sec-label">Honors</h2>
-      <ul class="rows">
-        <li><span class="when">2025</span><span><b>1st Place</b>, POSCO DX AWS Hackathon · trip to AWS re:Invent</span></li>
-        <li><span class="when">2024</span><span><b>1st Place</b>, POSCO DX Generative AI Hackathon</span></li>
-        <li><span class="when">2024</span><span>Executive Commendation, POSCO DX</span></li>
-        <li><span class="when">2022</span><span>Grand Prize, Handong Capstone Festival (LearnTube)</span></li>
-      </ul>
     </section>
 
     <section id="education" aria-label="Education">
