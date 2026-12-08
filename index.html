@@ -161,6 +161,7 @@
   .card:hover h3 .arr { transform: translate(2px, -2px); }
   .card .sub { color: var(--muted); font-size: .95rem; margin-top: 1px; }
   .card .desc { margin: 8px 0 0; font-size: 1rem; line-height: 1.7; }
+  .card .desc.note { margin-top: 6px; font-size: .9rem; color: var(--muted); }
   .facts { margin: 8px 0 0; padding-left: 1.1em; font-size: .97rem; line-height: 1.65; }
   .facts li { margin: 2px 0; }
   .facts li::marker { color: var(--accent); }
@@ -305,7 +306,7 @@
           <div>
             <div class="org-head"><h3><a href="https://www.poscodx.com/eng/" target="_blank" rel="noopener">POSCO DX <span class="arr">↗</span></a></h3><span class="when">Nov 2023 — Now</span></div>
             <div class="sub">Software Engineer</div>
-            <p class="desc">AI portal orchestration since 2025, and enterprise integrations for steel sales and logistics before that. Details under Projects.</p>
+            <p class="desc">Design the multi-agent orchestration layer of the company's AI portal (since 2025). Previously built SAP, Salesforce, and Oracle integrations for steel sales and logistics.</p>
           </div>
         </li>
         <li class="card org">
@@ -397,16 +398,22 @@
           <span class="when">2025</span>
           <div>
             <h3>Incident Detection Agent<span class="award">1st Place</span></h3>
-            <p class="desc">Won the POSCO DX AWS Hackathon as a team (1st of 12), with a trip to AWS re:Invent.</p>
-            <ul class="pills"><li class="pill">AWS</li><li class="pill">LLM Agents</li></ul>
+            <p class="desc">Manually entered values in a customer-workflow database at POSCO International could contain errors that nobody noticed.
+              We built an agent on AWS Bedrock in which an LLM compares each new entry with historical records, computes an error rate,
+              judges whether the entry is anomalous, and alerts staff in Microsoft Teams.</p>
+            <p class="desc note">POSCO DX AWS Hackathon, 1st of 12 teams · awarded a trip to AWS re:Invent 2025</p>
+            <ul class="pills"><li class="pill">AWS Bedrock</li><li class="pill">LLM Agents</li><li class="pill">Microsoft Teams</li></ul>
           </div>
         </li>
         <li class="card">
           <span class="when">Dec 2024</span>
           <div>
             <h3>Voice AI Agent for Caller Requests<span class="award">1st Place</span></h3>
-            <p class="desc">Won the POSCO DX Generative AI Hackathon as a team.</p>
-            <ul class="pills"><li class="pill">Generative AI</li><li class="pill">Voice</li></ul>
+            <p class="desc">Staff had to answer incoming calls and then carry out each request by hand.
+              We built an agent that combines speech recognition and generative AI to answer calls, classify each spoken request,
+              and run the matching RPA task, so routine requests are completed without staff.</p>
+            <p class="desc note">POSCO DX Generative AI Hackathon, 1st of 9 teams · built the MVP, demo video, and pitch</p>
+            <ul class="pills"><li class="pill">Speech Recognition</li><li class="pill">Generative AI</li><li class="pill">RPA</li></ul>
           </div>
         </li>
         <li class="card">
@@ -426,7 +433,6 @@
           </div>
         </li>
       </ol>
-      <a class="more" href="https://github.com/zihooy" target="_blank" rel="noopener">More on GitHub <span class="arr">→</span></a>
     </section>
 
     <section id="education" aria-label="Education">
