@@ -27,12 +27,12 @@
   :root {
     --bg: #f8f4ec;          /* warm beige paper */
     --bg-deep: #f1ebe0;
-    --card: #fcfaf5;
+    --card: #ffffff;
     --text: #2a241f;        /* ink */
-    --body: #4a423a;
-    --muted: #7d7166;
+    --body: #3b342d;
+    --muted: #6a5f55;
     --faint: #a89b8c;
-    --line: #e3d9ca;
+    --line: #e6ddd0;
     --accent: #9a4a2a;      /* terracotta */
     --accent-soft: #e9d8c4;
     --hover: #f1eadd;
@@ -55,7 +55,7 @@
     /* faint paper grain */
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.2 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     font-family: "IBM Plex Sans", -apple-system, "Segoe UI", "Apple SD Gothic Neo", sans-serif;
-    font-size: 15.5px; line-height: 1.7; -webkit-font-smoothing: antialiased; transition: background-color .25s, color .25s;
+    font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; transition: background-color .25s, color .25s;
   }
   ::selection { background: var(--accent-soft); color: var(--text); }
   a { color: var(--text); text-decoration: none; }
@@ -67,7 +67,7 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   .spotlight { display: none; }
   .serif { font-family: "Fraunces", Georgia, serif; }
-  .mono, .when, .meta { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+  .mono, .meta { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
 
   /* ============ layout ============ */
   .wrap { position: relative; max-width: 960px; margin: 0 auto; padding: 0 40px; }
@@ -86,11 +86,10 @@
   .avatar { display: block; width: 100%; max-width: var(--av, none); aspect-ratio: 1 / 1; height: auto; border-radius: 8px; object-fit: cover; margin-bottom: 18px; }
   .ccard { list-style: none; margin: 0; padding: 8px; }
   .ccard li a, .ccard li button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 6px 10px; border-radius: 6px;
-    font: inherit; font-size: .86rem; color: var(--body); background: none; border: none; cursor: pointer; text-align: left; transition: background .2s, color .2s; }
+    font: inherit; font-size: .9rem; color: var(--body); background: none; border: none; cursor: pointer; text-align: left; transition: background .2s, color .2s; }
   .ccard li a:hover, .ccard li button:hover { background: var(--hover); color: var(--accent); }
   .ccard svg { flex: 0 0 auto; width: 16px; height: 16px; color: var(--muted); }
   .ccard li a:hover svg, .ccard li button:hover svg { color: var(--accent); }
-  .ccard .mono { font-size: .8rem; }
   .loc { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .86rem; color: var(--muted); }
   .loc svg { width: 14px; height: 14px; }
   h1 { margin: 0; color: var(--text); font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto; font-weight: 600;
@@ -100,7 +99,7 @@
   .role span { color: var(--muted) !important; font-weight: 400; }
   .tagline { margin: 12px 0 0; font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.02rem; line-height: 1.4; color: var(--accent); }
 
-  .toc { margin-top: 28px; padding: 0 4px; display: none; }
+  .toc { margin-top: 24px; padding: 18px 4px 0; border-top: 1px solid var(--line); display: none; }
   .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
   .toc li { counter-increment: toc; }
   .toc a { display: flex; align-items: baseline; gap: 12px; padding: 6px 0; color: var(--muted); font-size: 0.95rem; transition: color .2s; }
@@ -118,7 +117,7 @@
   .sec-title { display: none; }
   .sec-label { display: inline-block; margin: 0 0 26px; padding: 3px 12px; color: var(--text); background: var(--card);
     border: 1px solid var(--line-strong); border-radius: 7px;
-    font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; line-height: 1.6; }
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; line-height: 1.6; }
   @media (max-width: 1023px) {
     .side { padding: 40px 0 16px; }
     .side-inner { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 420px; }
@@ -135,10 +134,10 @@
   #about p b { font-weight: 600; }
 
   /* tags: quiet, not pills */
-  .pills { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 12px 0 0; padding: 0; list-style: none; font-family: "IBM Plex Mono", monospace; font-size: .74rem; color: var(--muted); }
-  .pill + .pill::before { content: "/"; margin: 0 8px; color: var(--faint); }
-  .award { display: block; margin: 2px 0 0; font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 400; font-size: .92rem; color: var(--accent); white-space: nowrap; }
-  .award::before { content: "✦ "; font-style: normal; font-size: .7em; vertical-align: 2px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 12px 0 0; padding: 0; list-style: none; font-size: .84rem; color: var(--muted); }
+  .pill + .pill::before { content: "·"; margin: 0 8px; color: var(--faint); }
+  .award { display: block; margin: 2px 0 0; font-weight: 500; font-size: .88rem; color: var(--accent); white-space: nowrap; }
+  .award::before { content: "✦ "; font-size: .7em; vertical-align: 2px; }
 
   /* ============ cards ============ */
   .cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
@@ -149,18 +148,18 @@
     .card { margin: 0 -20px; padding-left: 20px; padding-right: 20px; border-radius: 4px; }
     .card:hover { background: var(--hover); }
   }
-  .when { color: var(--muted); font-size: 0.74rem; letter-spacing: .02em; padding-top: 4px; }
+  .when { color: var(--muted); font-size: .86rem; padding-top: 2px; font-variant-numeric: tabular-nums; }
   .when-logo { display: block; margin-top: 14px; max-width: 92px; max-height: 30px; width: auto; height: auto; object-fit: contain; }
   :root[data-theme="dark"] .when-logo { background: var(--logo-tile); padding: 4px 6px; border-radius: 4px; box-sizing: content-box; }
   @media (max-width: 639px) { .when-logo { display: inline-block; vertical-align: middle; margin: 0 0 0 10px; max-height: 18px; max-width: 70px; } }
-  .card h3 { margin: 0; color: var(--text); font-size: 1.02rem; font-weight: 600; line-height: 1.4; }
+  .card h3 { margin: 0; color: var(--text); font-size: 1.06rem; font-weight: 600; line-height: 1.4; }
   .card h3 a { color: var(--text); }
   .card h3 a::after { content: ""; position: absolute; inset: 0; }
   .card h3 .arr { display: inline-block; margin-left: 2px; font-size: .85em; color: var(--accent); transition: transform .2s; }
   .card:hover h3 a { color: var(--accent); }
   .card:hover h3 .arr { transform: translate(2px, -2px); }
-  .card .sub { color: var(--muted); font-size: .9rem; margin-top: 2px; }
-  .card .desc { margin: 6px 0 0; font-size: .95rem; }
+  .card .sub { color: var(--muted); font-size: .95rem; margin-top: 1px; }
+  .card .desc { margin: 8px 0 0; font-size: 1rem; line-height: 1.7; }
 
   .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; color: var(--text); font-weight: 500; font-size: .92rem;
     border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
@@ -175,9 +174,9 @@
   .venue-tile { display: grid; place-items: center; background: var(--logo-tile) !important; box-shadow: 3px 3px 0 var(--line); }
   .venue-tile img { width: 76%; height: auto; }
   .card.pub h3 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 1.18rem; line-height: 1.35; }
-  .authors { font-size: .88rem; color: var(--muted); margin-top: 6px; }
+  .authors { font-size: .92rem; color: var(--muted); margin-top: 6px; }
   .authors .me { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  .venue { font-size: .88rem; margin-top: 2px; color: var(--muted); }
+  .venue { font-size: .92rem; margin-top: 2px; color: var(--muted); }
   .venue b { font-weight: 600; }
   .pub-actions { position: relative; z-index: 2; display: flex; gap: 8px; margin-top: 12px; }
   .btn { font-family: "IBM Plex Mono", monospace; font-size: .74rem; padding: 4px 12px; border-radius: 3px; cursor: pointer;
@@ -189,7 +188,7 @@
 
   /* honors */
   .rows { list-style: none; margin: 0; padding: 0; }
-  .rows li { display: grid; grid-template-columns: 124px 1fr; gap: 24px; padding: 12px 0; border-top: 1px dashed var(--line); font-size: .95rem; }
+  .rows li { display: grid; grid-template-columns: 124px 1fr; gap: 24px; padding: 12px 0; border-top: 1px dashed var(--line); font-size: 1rem; }
   .rows li:first-child { border-top: none; padding-top: 2px; }
   .rows .when { padding-top: 3px; }
   @media (max-width: 639px) { .rows li { grid-template-columns: 56px 1fr; gap: 14px; } }
@@ -212,8 +211,8 @@
   }
   /* paper meta line */
   .pub-actions { align-items: center; gap: 4px; flex-wrap: wrap; }
-  .chip { font-family: "IBM Plex Mono", monospace; font-size: .72rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 1px 8px; margin-right: 6px; }
-  .plink { font-family: "IBM Plex Mono", monospace; font-size: .78rem; color: var(--text); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .chip { font-size: .8rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 1px 8px; margin-right: 6px; }
+  .plink { font-family: inherit; font-size: .88rem; color: var(--text); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   .plink:hover { color: var(--accent); text-decoration-color: var(--accent); }
   .plink + .plink::before { content: "·"; color: var(--faint); margin: 0 8px; display: inline-block; text-decoration: none; }
   @media (min-width: 1024px) and (max-height: 900px) {
@@ -247,12 +246,11 @@
           <h1><a href="/">Jihu Yang</a><span class="kname">양지후</span></h1>
           <p class="role">Software Engineer at POSCO DX</p>
           <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Seoul, Korea</p>
-          <p class="tagline">I build LLM agent systems that work in production.</p>
         </div>
       </div>
 
       <ul class="scard ccard" aria-label="Contact">
-        <li><a href="#" id="email-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="mono">jihuy139@gmail.com</span></a></li>
+        <li><a href="#" id="email-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>jihuy139@gmail.com</span></a></li>
         <li><a href="https://github.com/zihooy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>zihooy</span></a></li>
         <li><a href="https://www.linkedin.com/in/jihuyang/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>jihuyang</span></a></li>
         <li><button id="theme-toggle" type="button" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="theme-label">Dark mode</span></button></li>
@@ -277,12 +275,17 @@
       <h2 class="sec-title">About</h2>
       <h2 class="sec-label">About</h2>
       <p class="lead">
-        At <a class="inline" href="https://www.poscodx.com" target="_blank" rel="noopener">POSCO DX</a>, I design agents for the enterprise.
-        I care most about <em>multi-agent systems that hold up when individual agents fail.</em>
+        At <a class="inline" href="https://www.poscodx.com/eng/" target="_blank" rel="noopener">POSCO DX</a>, I build the orchestration layer of an enterprise AI portal.
+        I want to know <em>when a multi-agent system should trust a result, and when it should verify it.</em>
       </p>
       <p>
-        I architected the LangGraph orchestration layer behind an <b>AI portal used by about 2,000 employees</b>,
-        connecting 6+ agents over internal data.
+        Since December 2025, I have designed the LangGraph layer that turns an employee's request into a dependency graph
+        over <b>six independently developed agents</b>. About <b>2,000 employees</b> have access, and the portal handled
+        9,540 queries in one week in November 2026.
+      </p>
+      <p>
+        On 103 real queries from sales employees, routing was 94% correct, but only <b>57% of answers were fully correct</b>.
+        Twenty-one wrong or incomplete answers raised no error at all. These silent failures are what I want to study in graduate school.
       </p>
       <p>
         Before AI, I built the SAP, Salesforce, and Oracle integrations that keep steel sales and logistics running.
@@ -298,9 +301,9 @@
         <li class="card org">
           <span class="logo-tile"><img src="images/logos/poscodx.png" alt="POSCO DX"></span>
           <div>
-            <div class="org-head"><h3>POSCO DX</h3><span class="when">2023 — Now</span></div>
+            <div class="org-head"><h3><a href="https://www.poscodx.com/eng/" target="_blank" rel="noopener">POSCO DX <span class="arr">↗</span></a></h3><span class="when">Nov 2023 — Now</span></div>
             <div class="sub">Software Engineer</div>
-            <p class="desc">Build LLM agent systems and the enterprise integrations behind steel sales and logistics.</p>
+            <p class="desc">Design and build the multi-agent orchestration layer of the company's AI portal. Earlier, built the enterprise integrations behind steel sales and logistics.</p>
             <ul class="pills"><li class="pill">LangGraph</li><li class="pill">Python</li><li class="pill">SAP</li><li class="pill">Salesforce</li></ul>
           </div>
         </li>
@@ -327,6 +330,14 @@
             <div class="org-head"><h3>BizFlow</h3><span class="when">Winter 2021</span></div>
             <div class="sub">Software Development Intern</div>
             <p class="desc">Built a website on the company's in-house platform, remotely for a U.S.-based team.</p>
+          </div>
+        </li>
+        <li class="card org">
+          <span class="logo-tile"><img src="images/logos/handong-en.png" alt="Handong Global University"></span>
+          <div>
+            <div class="org-head"><h3>WALab, Handong Global University</h3><span class="when">Dec 2020 — Dec 2022</span></div>
+            <div class="sub">Undergraduate Lab Member · Advisor: Prof. Kwang Kim</div>
+            <p class="desc">Built LearnTube, a learning platform that turns YouTube videos into structured courses. Grand Prize at the Handong Capstone Festival 2022.</p>
           </div>
         </li>
       </ol>
@@ -368,10 +379,12 @@
       <h2 class="sec-label">Selected Projects</h2>
       <ol class="cards">
         <li class="card">
-          <span class="when">2025 — Now</span>
+          <span class="when">Dec 2025 — Now</span>
           <div>
             <h3>Enterprise AI Portal &amp; Multi-Agent Orchestration</h3>
-            <p class="desc">LangGraph orchestration layer connecting 6+ agents over internal data for ~2,000 employees. Raised intent-routing accuracy from <b>85% to 95%</b> on 100 real user queries with few-shot examples.</p>
+            <p class="desc">A planner that represents each request as a DAG over six agents, and an executor that runs independent steps in parallel.
+              Raised intent routing from <b>85% to 95%</b> on 100 queries with few-shot prompting, and cut mean latency from <b>58 s to 26 s</b> across 9 scenarios.
+              An end-to-end review of 103 queries found 21 silent failures.</p>
             <ul class="pills"><li class="pill">LangGraph</li><li class="pill">LLM Agents</li><li class="pill">RAG</li><li class="pill">Python</li></ul>
           </div>
         </li>
@@ -379,7 +392,7 @@
           <span class="when">2025</span>
           <div>
             <h3>Incident Detection Agent<span class="award">1st Place</span></h3>
-            <p class="desc">Won the POSCO DX AWS Hackathon as a team, with a trip to AWS re:Invent.</p>
+            <p class="desc">Won the POSCO DX AWS Hackathon as a team (1st of 12), with a trip to AWS re:Invent.</p>
             <ul class="pills"><li class="pill">AWS</li><li class="pill">LLM Agents</li></ul>
           </div>
         </li>
@@ -434,6 +447,13 @@
           </div>
         </li>
       </ol>
+    </section>
+
+    <section id="teaching" aria-label="Teaching">
+      <h2 class="sec-label">Teaching</h2>
+      <ul class="rows">
+        <li><span class="when">2021 — 2022</span><span>Teaching Assistant, Handong Global University · 6 terms, including Open Source Software Lab, C Programming Lab, Java, and Web Camp</span></li>
+      </ul>
     </section>
 
     <footer>
