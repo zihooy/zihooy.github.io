@@ -37,11 +37,13 @@
     --accent-soft: #e9d8c4;
     --hover: #f1eadd;
     --logo-tile: #fefcf8;
+    --line-strong: #d3c6b3;
+    --shadow: 0 1px 2px rgba(74, 52, 30, .05), 0 6px 18px -10px rgba(74, 52, 30, .18);
   }
   :root[data-theme="dark"] {
     --bg: #1d1915; --bg-deep: #171410; --card: #24201b;
     --text: #efe7da; --body: #cfc4b4; --muted: #a39684; --faint: #75695b;
-    --line: #3a332b; --accent: #e0a27c; --accent-soft: #3a2a20; --hover: #26211b; --logo-tile: #f3ede2;
+    --line: #3a332b; --accent: #e0a27c; --accent-soft: #3a2a20; --hover: #26211b; --logo-tile: #f3ede2; --line-strong: #4a4137; --shadow: none;
   }
 
   /* ============ base ============ */
@@ -72,33 +74,33 @@
   .grid { display: grid; grid-template-columns: 1fr; }
   @media (min-width: 1024px) {
     .grid { grid-template-columns: 230px 1fr; gap: 64px; }
-    .side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 80px 0 48px; }
-    .content { padding: 80px 0 96px; }
-  }
-  @media (min-width: 1024px) and (max-height: 800px) {
-    .side { padding: 44px 0 28px; }
-    .avatar { --av: 150px; margin-bottom: 16px; }
-    .toc { margin-top: 24px; }
-    .toc a { padding: 4px 0; }
-  }
-
-  @media (min-width: 1024px) and (max-height: 700px) {
-    .side { padding: 32px 0 22px; }
-    .avatar { --av: 120px; margin-bottom: 12px; }
-    .toc { margin-top: 18px; }
-    .tagline { margin-top: 8px; }
+    .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; scrollbar-width: none; padding: 56px 0 32px; }
+    .side::-webkit-scrollbar { display: none; }
+    .content { padding: 56px 0 96px; }
   }
   /* ============ left column ============ */
-  .avatar { display: block; width: var(--av, 230px); height: var(--av, 230px); border-radius: 50%; object-fit: cover; margin-bottom: 26px;
-    border: 5px solid var(--card); box-shadow: 0 0 0 1px var(--line), 0 10px 24px -12px rgba(74, 52, 30, .35); }
+  .scard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  .scard + .scard { margin-top: 12px; }
+  .pcard { padding: 12px 12px 18px; }
+  .pcard .ptext { padding: 0 6px; }
+  .avatar { display: block; width: 100%; max-width: var(--av, none); aspect-ratio: 1 / 1; height: auto; border-radius: 8px; object-fit: cover; margin-bottom: 18px; }
+  .ccard { list-style: none; margin: 0; padding: 8px; }
+  .ccard li a, .ccard li button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 6px 10px; border-radius: 6px;
+    font: inherit; font-size: .86rem; color: var(--body); background: none; border: none; cursor: pointer; text-align: left; transition: background .2s, color .2s; }
+  .ccard li a:hover, .ccard li button:hover { background: var(--hover); color: var(--accent); }
+  .ccard svg { flex: 0 0 auto; width: 16px; height: 16px; color: var(--muted); }
+  .ccard li a:hover svg, .ccard li button:hover svg { color: var(--accent); }
+  .ccard .mono { font-size: .8rem; }
+  .loc { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .loc svg { width: 14px; height: 14px; }
   h1 { margin: 0; color: var(--text); font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto; font-weight: 600;
-    font-size: clamp(2.3rem, 3.6vw, 2.75rem); letter-spacing: -0.02em; line-height: 1.02; }
+    font-size: 2.1rem; letter-spacing: -0.02em; line-height: 1.02; }
   .kname { display: block; margin-top: 10px; font-family: "IBM Plex Sans", sans-serif; font-size: 0.9rem; color: var(--faint); font-weight: 500; letter-spacing: .08em; }
-  .role { margin: 16px 0 0; color: var(--text); font-size: 0.98rem; font-weight: 500; line-height: 1.5; }
+  .role { margin: 12px 0 0; color: var(--text); font-size: 0.98rem; font-weight: 500; line-height: 1.5; }
   .role span { color: var(--muted) !important; font-weight: 400; }
-  .tagline { margin: 14px 0 0; max-width: 220px; font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.12rem; line-height: 1.4; color: var(--accent); }
+  .tagline { margin: 12px 0 0; font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.02rem; line-height: 1.4; color: var(--accent); }
 
-  .toc { margin-top: 44px; display: none; }
+  .toc { margin-top: 28px; padding: 0 4px; display: none; }
   .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
   .toc li { counter-increment: toc; }
   .toc a { display: flex; align-items: baseline; gap: 12px; padding: 6px 0; color: var(--muted); font-size: 0.95rem; transition: color .2s; }
@@ -110,23 +112,17 @@
   .toc a.active::after { flex-basis: 28px; }
   @media (min-width: 1024px) { .toc { display: block; } }
 
-  .links { display: flex; flex-wrap: nowrap; align-items: center; gap: 16px; margin-top: 30px; font-size: 0.88rem; }
-  .links a { color: var(--muted); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
-  .links a:hover { color: var(--accent); border-color: var(--accent); }
-  #theme-toggle { margin-left: auto; flex-shrink: 0; background: var(--card); border: 1px solid var(--line); color: var(--muted); width: 32px; height: 32px;
-    border-radius: 50%; cursor: pointer; display: grid; place-items: center; padding: 0; transition: color .2s, border-color .2s; }
-  #theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
-  #theme-toggle svg { width: 14px; height: 14px; }
-  @media (min-width: 1024px) { .links { margin-top: 0; } }
 
   /* ============ sections ============ */
   section { margin-bottom: 88px; scroll-margin-top: 64px; }
   .sec-title { display: none; }
-  .sec-label { display: flex; align-items: baseline; gap: 14px; margin: 0 0 22px; color: var(--text);
-    font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 1.55rem; letter-spacing: -0.01em; }
-  .sec-label::after { content: ""; flex: 1; height: 1px; background: var(--line); transform: translateY(-6px); }
+  .sec-label { display: inline-block; margin: 0 0 26px; padding: 3px 12px; color: var(--text); background: var(--card);
+    border: 1px solid var(--line-strong); border-radius: 7px;
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; line-height: 1.6; }
   @media (max-width: 1023px) {
-    .side { padding: 56px 0 16px; }
+    .side { padding: 40px 0 16px; }
+    .side-inner { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+    .avatar { max-width: 220px; }
     .content { padding-top: 32px; }
     section { margin-bottom: 64px; }
   }
@@ -201,25 +197,39 @@
   footer { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: .9rem; color: var(--faint); }
   footer p { margin: 0; }
   @media (max-width: 1023px) { footer { padding-bottom: 48px; } }
-  @media print { body { background: #fff; } #theme-toggle, .toc { display: none !important; } .side { position: static; height: auto; } .grid { display: block; } }
+  @media print { body { background: #fff; } #theme-toggle, .toc { display: none !important; } .scard { box-shadow: none; } .side { position: static; height: auto; } .grid { display: block; } }
 
-  /* logo tiles beside titles */
-  .when .logo-tile { display: grid; margin-top: 12px; width: 96px; height: 42px; place-items: center; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px; box-sizing: border-box; }
+  /* org cards: logo left of title, date on the right */
+  .card.org { grid-template-columns: 92px 1fr; gap: 20px; align-items: start; }
+  .logo-tile { display: grid; place-items: center; width: 92px; height: 48px; margin-top: 1px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; box-sizing: border-box; }
   .logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; }
-  @media (max-width: 639px) { .when .logo-tile { display: inline-grid; vertical-align: middle; margin: 0 0 0 10px; width: 64px; height: 28px; padding: 3px 6px; } }
+  .org-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .org-head .when { padding-top: 0; white-space: nowrap; flex-shrink: 0; }
+  @media (max-width: 639px) {
+    .card.org { grid-template-columns: 64px 1fr; gap: 14px; }
+    .logo-tile { width: 64px; height: 36px; padding: 4px 6px; border-radius: 6px; }
+    .org-head { flex-direction: column; gap: 0; }
+  }
   /* paper meta line */
   .pub-actions { align-items: center; gap: 4px; flex-wrap: wrap; }
   .chip { font-family: "IBM Plex Mono", monospace; font-size: .72rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 1px 8px; margin-right: 6px; }
   .plink { font-family: "IBM Plex Mono", monospace; font-size: .78rem; color: var(--text); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   .plink:hover { color: var(--accent); text-decoration-color: var(--accent); }
   .plink + .plink::before { content: "·"; color: var(--faint); margin: 0 8px; display: inline-block; text-decoration: none; }
-  /* sidebar */
-  .side-email { display: inline-block; margin-top: 10px; font-family: "IBM Plex Mono", monospace; font-size: .78rem; color: var(--accent); }
-  .side-email:hover { text-decoration: underline; text-underline-offset: 3px; }
-  @media (min-width: 1024px) { .toc { padding-top: 22px; border-top: 1px solid var(--line); } .links { padding-top: 16px; border-top: 1px solid var(--line); } }
-
-  @media (min-width: 1024px) and (max-height: 800px) { .toc { padding-top: 12px; margin-top: 18px; } .links { padding-top: 10px; } .side-email { margin-top: 6px; } .tagline { font-size: 1rem; margin-top: 8px; } }
-  @media (min-width: 1024px) and (max-height: 730px) { .tagline { display: none; } .avatar { --av: 112px; } .role { margin-top: 10px; } }
+  @media (min-width: 1024px) and (max-height: 900px) {
+    .side { padding: 32px 0 16px; }
+    .avatar { aspect-ratio: 5 / 4; object-position: 50% 30%; margin-bottom: 14px; }
+    .toc { margin-top: 18px; }
+    .toc a { padding: 3px 0; }
+  }
+  @media (min-width: 1024px) and (max-height: 760px) {
+    .side { padding-top: 24px; }
+    .pcard { padding-bottom: 14px; }
+    .role { margin-top: 6px; }
+    .avatar { aspect-ratio: 16 / 10; }
+    .tagline { display: none; }
+    .toc { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -230,13 +240,23 @@
 
   <!-- ================= LEFT (sticky) ================= -->
   <header class="side">
-    <div>
-      <!-- Add images/profile.jpg to show a photo here -->
-      <img class="avatar" src="images/profile.jpg" alt="Jihu Yang" onerror="this.remove()">
-      <h1><a href="/">Jihu Yang</a><span class="kname">양지후</span></h1>
-      <p class="role">Software Engineer<br><span style="color:var(--muted)">POSCO DX · Seoul, Korea</span></p>
-      <a class="side-email" href="#" id="side-email">jihuy139@gmail.com</a>
-      <p class="tagline">I build LLM agent systems that work in production.</p>
+    <div class="side-inner">
+      <div class="scard pcard">
+        <img class="avatar" src="images/profile.jpg" alt="Jihu Yang" onerror="this.remove()">
+        <div class="ptext">
+          <h1><a href="/">Jihu Yang</a><span class="kname">양지후</span></h1>
+          <p class="role">Software Engineer at POSCO DX</p>
+          <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Seoul, Korea</p>
+          <p class="tagline">I build LLM agent systems that work in production.</p>
+        </div>
+      </div>
+
+      <ul class="scard ccard" aria-label="Contact">
+        <li><a href="#" id="email-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="mono">jihuy139@gmail.com</span></a></li>
+        <li><a href="https://github.com/zihooy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>zihooy</span></a></li>
+        <li><a href="https://www.linkedin.com/in/jihuyang/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>jihuyang</span></a></li>
+        <li><button id="theme-toggle" type="button" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="theme-label">Dark mode</span></button></li>
+      </ul>
 
       <nav class="toc" aria-label="Sections">
         <ol>
@@ -248,15 +268,6 @@
         </ol>
       </nav>
     </div>
-
-    <div class="links">
-      <a href="#" id="email-link">Email</a>
-      <a href="https://github.com/zihooy" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/jihuyang/" target="_blank" rel="noopener">LinkedIn</a>
-      <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-    </div>
   </header>
 
   <!-- ================= RIGHT (scroll) ================= -->
@@ -264,6 +275,7 @@
 
     <section id="about" aria-label="About">
       <h2 class="sec-title">About</h2>
+      <h2 class="sec-label">About</h2>
       <p class="lead">
         At <a class="inline" href="https://www.poscodx.com" target="_blank" rel="noopener">POSCO DX</a>, I design agents for the enterprise.
         I care most about <em>multi-agent systems that hold up when individual agents fail.</em>
@@ -283,33 +295,37 @@
       <h2 class="sec-title">Experience</h2>
       <h2 class="sec-label">Experience</h2>
       <ol class="cards">
-        <li class="card">
-          <span class="when">2023 — Now<span class="logo-tile"><img src="images/logos/poscodx.png" alt="POSCO DX"></span></span>
+        <li class="card org">
+          <span class="logo-tile"><img src="images/logos/poscodx.png" alt="POSCO DX"></span>
           <div>
-            <h3>Software Engineer · POSCO DX</h3>
+            <div class="org-head"><h3>POSCO DX</h3><span class="when">2023 — Now</span></div>
+            <div class="sub">Software Engineer</div>
             <p class="desc">Build LLM agent systems and the enterprise integrations behind steel sales and logistics.</p>
             <ul class="pills"><li class="pill">LangGraph</li><li class="pill">Python</li><li class="pill">SAP</li><li class="pill">Salesforce</li></ul>
           </div>
         </li>
-        <li class="card">
-          <span class="when">Fall 2022<span class="logo-tile"><img src="images/logos/purdue.png" alt="Purdue University"></span></span>
+        <li class="card org">
+          <span class="logo-tile"><img src="images/logos/purdue.png" alt="Purdue University"></span>
           <div>
-            <h3>Visiting Research Student · Purdue University</h3>
+            <div class="org-head"><h3>Purdue University</h3><span class="when">Fall 2022</span></div>
+            <div class="sub">Visiting Research Student</div>
             <p class="desc">Pedestrian routing with crime-risk prediction, advised by Prof. Eric T. Matson. Published at IEEE BigDataService 2023.</p>
           </div>
         </li>
-        <li class="card">
-          <span class="when">Summer 2022<span class="logo-tile"><img src="images/logos/commoncomputer.png" alt="Common Computer"></span></span>
+        <li class="card org">
+          <span class="logo-tile"><img src="images/logos/commoncomputer.png" alt="Common Computer"></span>
           <div>
-            <h3>Software Development Intern · Common Computer</h3>
+            <div class="org-head"><h3>Common Computer</h3><span class="when">Summer 2022</span></div>
+            <div class="sub">Software Development Intern</div>
             <p class="desc">Built a GPU monitor that detects crypto mining.</p>
             <ul class="pills"><li class="pill">JavaScript</li><li class="pill">Docker</li><li class="pill">Kubernetes</li></ul>
           </div>
         </li>
-        <li class="card">
-          <span class="when">Winter 2021<span class="logo-tile"><img src="images/logos/bizflow.png" alt="BizFlow"></span></span>
+        <li class="card org">
+          <span class="logo-tile"><img src="images/logos/bizflow.png" alt="BizFlow"></span>
           <div>
-            <h3>Software Development Intern · BizFlow</h3>
+            <div class="org-head"><h3>BizFlow</h3><span class="when">Winter 2021</span></div>
+            <div class="sub">Software Development Intern</div>
             <p class="desc">Built a website on the company's in-house platform, remotely for a U.S.-based team.</p>
           </div>
         </li>
@@ -410,18 +426,18 @@
       <h2 class="sec-title">Education</h2>
       <h2 class="sec-label">Education</h2>
       <ol class="cards">
-        <li class="card">
-          <span class="when">2019 — 2023<span class="logo-tile"><img src="images/logos/handong-en.png" alt="Handong Global University"></span></span>
+        <li class="card org">
+          <span class="logo-tile"><img src="images/logos/handong-en.png" alt="Handong Global University"></span>
           <div>
-            <h3>B.S. in AI and Computer Science and Engineering</h3>
-            <div class="sub">Handong Global University</div>
+            <div class="org-head"><h3>Handong Global University</h3><span class="when">2019 — 2023</span></div>
+            <div class="sub">B.S. in AI and Computer Science and Engineering</div>
           </div>
         </li>
       </ol>
     </section>
 
     <footer>
-      <p>Last updated November 2026</p>
+      <p>Last updated December 2026</p>
     </footer>
   </main>
 
@@ -433,17 +449,20 @@
   (function () {
     var u = "jihuy139", d = "gmail.com";
     document.getElementById("email-link").href = "mailto:" + u + "@" + d;
-    var se = document.getElementById("side-email"); if (se) se.href = "mailto:" + u + "@" + d;
   })();
 
   // Theme toggle
-  document.getElementById("theme-toggle").addEventListener("click", function () {
-    var root = document.documentElement;
-    var cur = root.getAttribute("data-theme") || "light";
-    var next = cur === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("theme", next); } catch (e) {}
-  });
+  (function () {
+    var root = document.documentElement, label = document.getElementById("theme-label");
+    function sync() { label.textContent = root.getAttribute("data-theme") === "dark" ? "Light mode" : "Dark mode"; }
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
 
   // BibTeX toggle
   document.querySelectorAll("[data-bib]").forEach(function (b) {
