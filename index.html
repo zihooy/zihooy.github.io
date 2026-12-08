@@ -161,6 +161,10 @@
   .card:hover h3 .arr { transform: translate(2px, -2px); }
   .card .sub { color: var(--muted); font-size: .95rem; margin-top: 1px; }
   .card .desc { margin: 8px 0 0; font-size: 1rem; line-height: 1.7; }
+  .co-facts { margin: 6px 0 0; padding: 8px 12px; list-style: none; font-size: .86rem; line-height: 1.55; color: var(--muted);
+    background: var(--bg-deep); border-radius: 6px; }
+  .co-facts li + li { margin-top: 4px; }
+  .co-facts b { color: var(--body); font-weight: 600; }
   .facts { margin: 8px 0 0; padding-left: 1.1em; font-size: .97rem; line-height: 1.65; }
   .facts li { margin: 2px 0; }
   .facts li::marker { color: var(--accent); }
@@ -281,7 +285,7 @@
       <h2 class="sec-label">About</h2>
       <p class="lead">
         I build LLM multi-agent systems at <a class="inline" href="https://www.poscodx.com/eng/" target="_blank" rel="noopener">POSCO DX</a>,
-        the IT company of Korea's POSCO Group, one of the world's largest steelmakers.
+        the IT company of Korea's POSCO Group.
       </p>
       <p>
         Since December 2025, I have designed the orchestration layer of the company's AI portal, which coordinates
@@ -305,6 +309,10 @@
           <div>
             <div class="org-head"><h3><a href="https://www.poscodx.com/eng/" target="_blank" rel="noopener">POSCO DX <span class="arr">↗</span></a></h3><span class="when">Nov 2023 — Now</span></div>
             <div class="sub">Software Engineer</div>
+            <ul class="co-facts">
+              <li><b>POSCO DX</b> · POSCO Group's IT and automation company · ~2,100 employees · ~$750M revenue (2025)</li>
+              <li><b>POSCO Group</b> · ~$48B revenue · ~44,500 employees · World's most competitive steelmaker (WSD), 15 years running</li>
+            </ul>
             <p class="desc">AI portal orchestration since 2025, and enterprise integrations for steel sales and logistics before that. Details under Projects.</p>
           </div>
         </li>
